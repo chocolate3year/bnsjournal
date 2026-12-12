@@ -1,1 +1,1 @@
-# bnsjournal-dev
+# bnsjournal
