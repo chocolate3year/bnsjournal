@@ -1,0 +1,1511 @@
+/* bnsjournal — consolidated stylesheet
+   Single cascade: each selector is defined once, in the order below.
+   Consolidated Oct 30, 2026 (branch muse/site-structure-pass-1) from the
+   layered working drafts, preserving the final computed values. */
+
+/* ---------- Base ---------- */
+@font-face{font-family:"Bodoni Moda";src:url("fonts/bodoni-moda-latin.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap;ascent-override:120%;descent-override:40%;line-gap-override:0%}
+@font-face{font-family:"Newsreader";src:url("fonts/newsreader-latin.woff2") format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("fonts/newsreader-latin-italic.woff2") format("woff2");font-weight:400 600;font-style:italic;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url("fonts/playfair-display-500-latin.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url("fonts/playfair-display-italic-400-latin.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("fonts/ibm-plex-mono-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("fonts/ibm-plex-mono-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+:root{color-scheme:dark;
+  /* palette */
+  --bg:#050506;--fg:#F1F0EB;--muted:#aaa59e;--line:#45423d;
+  --paper:#F2EEE6;--ink:#191919;
+  /* semantic tokens: flip under body.interior */
+  --text-soft:#d5d0c9;--text-mute:#aaa59e;--rule:#45423d;--accent:#fff;
+  /* spacing scale (8pt) */
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;
+  /* measures */
+  --reading:680px;--layout:1120px;
+  --font-display:"Bodoni Moda","Bodoni MT",Didot,"Times New Roman",serif;--font-serif:"Newsreader",Georgia,"Times New Roman",serif;--font-editorial:"Playfair Display","Didot","Bodoni MT",Georgia,serif;--font-sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;--font-mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-serif);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.site-shell{width:min(100%,var(--layout));margin-inline:auto;padding-inline:16px}
+
+/* ---------- Header / masthead ---------- */
+
+/* Lockup: the wordmark and imprint are one unit. The lockup carries the
+   wordmark's font-size so the imprint can anchor to the opening "b" in em
+   units and scale at every viewport width. The opening letter lives in
+   its own span (.wordmark-b) so Chelsea Toni's custom lowercase b
+   illustration can replace the typeset letter without restructuring
+   the lockup. */
+
+.wordmark-b{position:relative;display:inline-block;font-family:var(--font-display);font-weight:600;margin-right:-.04em}
+.wordmark-rest{display:inline-block}
+/* Imprint anchored to the opening b: the imprint lives inside the
+   .wordmark-b span, aligned to that span's left edge and extending
+   rightward beneath the "bns" of the wordmark, so it reads as part of
+   the lockup at every viewport width. Its size is set in em against the
+   lockup's font-size (clamped), so it scales with the masthead instead
+   of staying at a fixed 10px. Refinement pass, Nov 2, 2026. */
+
+/* Sticky masthead: a compact echo of the lockup that scrolls up with the
+   page and then stays pinned to the top, so the masthead follows as you
+   scroll (editor's direction, Nov 1, 2026). The imprint is omitted at
+   this size; the full lockup remains the opener's. */
+.sticky-mast{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--bg);border-bottom:1px solid var(--line);padding:11px 2px}
+.mini-wordmark{font-family:var(--font-display);font-size:21px;font-weight:600;letter-spacing:-.03em;line-height:1;text-decoration:none;white-space:nowrap;font-optical-sizing:auto}
+.mini-nav{display:flex;gap:clamp(18px,4vw,40px)}
+.mini-nav a{text-decoration:none;color:#d3cec6;font-family:var(--font-mono);font-size:12px}
+.mini-nav a:hover{color:#fff}
+
+/* ---------- Sections (shared) ---------- */
+
+/* ---------- Lead / Gallery feature ---------- */
+
+.category{font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+h1{font:normal clamp(39px,10vw,66px)/1.02 var(--font-serif);letter-spacing:-.05em;margin:12px 0 16px}
+.description{font-size:16px;line-height:1.65;color:#d5d0c9}
+.credit{font-family:var(--font-mono);font-size:11px;line-height:1.8;color:var(--muted);margin-top:23px}
+
+/* ---------- Featured writing (homepage) ---------- */
+
+.featured-media{margin:0;padding:clamp(10px,1.6vw,18px);background:#0b0b0d;border:1px solid var(--line)}
+.featured-media img{display:block;width:100%;height:auto;border:1px solid #2e2c29}
+/* Flush frame: the cover sits on the black ground directly, edge to
+   edge, with no mat. (Gallery pair band, Hourglass; Dec 8, 2026.) */
+.featured-media--flush{padding:0;background:transparent;border:0}
+.featured-media--flush img{border:0}
+
+.featured-link{display:inline-block;margin-top:auto;padding-top:16px;font-size:.95rem}
+.featured-link:hover{color:var(--accent)}
+
+/* ---------- The Journal (homepage entry) ---------- */
+
+.journal-entry{padding-top:34px}
+.journal-entry h2{font-family:var(--font-display);font-size:clamp(30px,4.5vw,44px);font-weight:600;letter-spacing:-.02em;margin:0 0 12px;font-optical-sizing:auto}
+
+/* ---------- Method preview ---------- */
+
+.method-link{display:inline-block;margin-top:20px;color:#f3efe7;text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:5px}
+
+/* ---------- Footer ---------- */
+.site-footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding:22px 0 30px;color:var(--muted);font-family:var(--font-mono);font-size:11px}
+.site-footer a{text-decoration:none}
+.site-footer .footer-line{flex-basis:100%}
+
+/* ---------- Journal archive (journal.html) ---------- */
+.journal-header{display:flex;justify-content:space-between;align-items:center;padding:11px 5%;border-bottom:1px solid var(--line)}
+.journal-header a{color:#f5f3ee;text-decoration:none}
+.journal-home{font-family:var(--font-display);font-size:21px;font-weight:600;letter-spacing:-.02em;font-optical-sizing:auto}
+.journal-header nav{display:flex;gap:24px}
+.journal-header nav a{font-family:var(--font-mono);font-size:12px;color:#d3cec6}
+.journal-header nav a:hover{color:#fff}
+.journal-header nav a[aria-current="page"]{color:var(--accent)}
+
+.issue-subtitle{font-family:var(--font-serif);font-style:italic;color:#c9c4bb;margin:8px 0 0}
+
+/* ---------- Wide screens ---------- */
+@media(min-width:750px){
+  .site-shell{padding-inline:48px}
+
+}
+
+/* ---------- Journal archive, small screens ---------- */
+@media(max-width:600px){
+  .journal-header{padding:11px 5%}
+  .journal-header nav{gap:12px;font-size:.8rem}
+
+}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---------- Subpages (baseline pass, Nov 16, 2026) ----------
+   Shared building blocks for method, gallery, issue, work, feature,
+   and masthead pages. These reuse the journal page's header and frame
+   language; no layout on the approved homepage changes. */
+.section-label{font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0}
+.page-main{max-width:var(--layout);margin:0 auto;padding:80px 5% 30px}
+.page-main--reading{max-width:800px}
+.page-title{font-family:var(--font-display);font-size:clamp(2.4rem,5.5vw,4.2rem);font-weight:600;letter-spacing:-.03em;line-height:1.1;margin:14px 0 10px;font-optical-sizing:auto}
+.page-standfirst{font-size:19px;line-height:1.6;color:#d5d0c9;max-width:56ch;margin:18px 0 0}
+.prose{margin-top:56px}
+.prose h2{font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2.1rem);font-weight:600;letter-spacing:-.02em;margin:0 0 14px;font-optical-sizing:auto}
+.prose p{font-size:18px;line-height:1.7;color:#d5d0c9;max-width:66ch;margin:0 0 16px}
+.prose section{margin-top:48px}
+.prose section:first-child{margin-top:0}
+.meta-list{display:grid;grid-template-columns:170px 1fr;gap:8px 24px;margin:44px 0 0;border-top:1px solid var(--line);padding-top:22px;font-size:15px}
+.meta-list dt{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.meta-list dd{margin:0;color:#e6e2da;line-height:1.55}
+
+.work-hero{max-width:520px;margin-top:44px}
+.work-hero img{display:block;width:100%;height:auto}
+.work-hero figcaption{margin-top:12px;font-family:var(--font-mono);font-size:10px;line-height:1.55;color:var(--muted)}
+.team-group{margin-top:56px}
+.team-group h2{font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2.1rem);font-weight:600;letter-spacing:-.02em;margin:0 0 8px;font-optical-sizing:auto}
+.team-list{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
+.team-list li{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
+.team-list .team-name{font-size:18px}
+.team-list .team-role{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:5px}
+
+.rsvp-button{display:inline-block;font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg);text-decoration:none;border:1px solid var(--fg);padding:13px 24px;white-space:nowrap}
+.rsvp-button:hover{background:var(--fg);color:var(--bg)}
+.page-footer{margin:60px 5% 0}
+@media(max-width:600px){
+  .page-main{padding-top:56px}
+  .meta-list{grid-template-columns:1fr;gap:2px 0}
+  .meta-list dd{margin-bottom:10px}
+  .team-list li{flex-direction:column;gap:2px}
+  .team-list .team-role{padding-top:0}
+}
+
+/* ---------- Reading components (interiors) ---------- */
+.text-link{color:inherit;text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:2px}
+.text-link:hover{color:var(--accent)}
+.abstract{margin-top:var(--s6);border-top:1px solid var(--rule);padding-top:var(--s3);max-width:66ch}
+.abstract h2,.block-label{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--text-mute);margin:0 0 var(--s2)}
+.abstract p{font-size:16.5px;line-height:1.65;color:var(--text-soft);margin:0 0 var(--s2)}
+.prose h3{font-family:var(--font-serif);font-size:21px;font-weight:600;letter-spacing:-.01em;margin:var(--s4) 0 10px}
+.prose p.method-lede{font-family:var(--font-display);font-size:clamp(1.9rem,4vw,2.8rem);font-weight:600;letter-spacing:-.02em;line-height:1.1;color:var(--ink);margin:0 0 var(--s4);font-optical-sizing:auto}
+.prose blockquote{margin:var(--s4) 0 var(--s4) var(--s5);font-size:17.5px;line-height:1.65;color:var(--text-soft);max-width:60ch}
+.prose blockquote p{font-size:17.5px;margin:0 0 12px}
+.prose p.q{font-style:italic;font-weight:600;color:var(--ink)}
+.essay{margin-top:var(--s6)}
+.prose p.ref{font-size:15.5px;line-height:1.6;padding-left:var(--s3);text-indent:calc(-1 * var(--s3));overflow-wrap:break-word}
+
+.data-table{width:100%;border-collapse:collapse;margin:var(--s3) 0 var(--s4);font-size:15px;line-height:1.5;color:var(--text-soft)}
+.data-table th,.data-table td{border-top:1px solid var(--rule);padding:10px 12px 10px 0;text-align:left;vertical-align:top}
+.data-table th{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text-mute)}
+.data-table td.num{white-space:nowrap;font-weight:600;color:var(--ink)}
+.credits-block{margin-top:var(--s6)}
+.credits-block .meta-list{margin-top:var(--s2)}
+.inquiry-form{margin-top:var(--s3);max-width:560px}
+.inquiry-form label{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-mute);margin:22px 0 8px}
+.inquiry-form input,.inquiry-form select,.inquiry-form textarea{width:100%;font-family:var(--font-serif);font-size:16.5px;color:var(--ink);background:transparent;border:1px solid var(--rule);padding:11px 12px;border-radius:0}
+.inquiry-form textarea{min-height:150px;resize:vertical}
+.inquiry-form button{margin-top:26px;font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid var(--ink);padding:13px 24px;cursor:pointer}
+.inquiry-form button:hover{background:var(--ink);color:var(--paper)}
+.form-note{font-size:14.5px;line-height:1.55;color:var(--text-mute);margin-top:14px;max-width:52ch}
+.pdf-block{margin-top:var(--s6);border-top:1px solid var(--rule);padding-top:var(--s3)}
+.pdf-block p{font-size:16.5px;line-height:1.6;color:var(--text-soft);max-width:60ch;margin:0 0 12px}
+.related{margin-top:var(--s6);border-top:1px solid var(--rule);padding-top:var(--s3)}
+.related ul{list-style:none;margin:0;padding:0}
+.related li{margin-top:var(--s2);font-size:16.5px;line-height:1.55;color:var(--text-soft)}
+.related li:first-child{margin-top:0}
+.feature-figure{margin:var(--s6) 0}
+.feature-figure img{display:block;width:100%;height:auto}
+.feature-figure figcaption{margin-top:12px;font-family:var(--font-mono);font-size:10px;line-height:1.55;color:var(--text-mute)}
+.plate-line{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;color:var(--text-mute);margin:var(--s3) 0 0}
+.sheet-roll{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--text-mute);margin:var(--s4) 0 0}
+.sheet-roll + .sheet-list{margin-top:var(--s2)}
+.sheet-list .cap-maker{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;color:var(--text-mute);margin-top:4px}
+.sheet-list{list-style:none;margin:var(--s3) 0 0;padding:0;border-top:1px solid var(--rule);max-width:66ch}
+.sheet-list li{display:grid;grid-template-columns:96px 1fr;gap:var(--s3);padding:14px 0;border-bottom:1px solid var(--rule)}
+.sheet-list .plate{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;color:var(--text-mute);padding-top:4px}
+.sheet-list .cap-title{font-size:17px;display:block}
+.sheet-list .cap-note{color:var(--text-mute);font-size:15px;line-height:1.5;display:block;margin-top:2px}
+.sheet-list .sheet-body{display:block}
+.sheet-list .sheet-body img{display:block;width:100%;height:auto;margin:0 0 12px}
+.sheet-list .sheet-frame{margin:0}
+.sheet-list .sheet-frame img{margin:0 0 6px}
+.sheet-list .sheet-frame figcaption{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;color:var(--text-mute);margin:0 0 12px}
+@media(max-width:600px){
+  .abstract, .essay, .pdf-block, .related, .credits-block{margin-top:var(--s5)}
+  .prose blockquote{margin-left:var(--s3)}
+  .sheet-list li{grid-template-columns:72px 1fr}
+}
+
+/* ---------- Chelsea's compositions, exactly (Dec 1, 2026) ----------
+   Editor's direction: her compositions as she has them, on black,
+   font all white, no gold. Layout, scale and arrangement follow her
+   Figma homepage; the type system (Newsreader, Bodoni Moda, IBM
+   Plex Mono) and the editor's content order remain the journal's. */
+
+.figma-links{display:flex;gap:30px;flex-wrap:wrap}
+.figma-link{font-size:17px;color:var(--fg);text-decoration:none;border-bottom:1px solid var(--fg);padding-bottom:3px}
+.figma-link:hover{color:#fff}
+
+.pair-band{padding:72px 0;border-top:1px solid var(--line)}
+.pair-heading{font-family:var(--font-serif);font-weight:600;font-size:clamp(30px,3.8vw,46px);line-height:1.15;letter-spacing:-.02em;margin:12px 0 52px;max-width:22ch}
+.pair-grid{display:grid;grid-template-columns:1fr;gap:48px}
+@media(min-width:750px){.pair-grid{grid-template-columns:1fr 1fr;gap:clamp(32px,4.5vw,64px)}}
+.pair-card{display:grid;grid-template-columns:44% 56%;gap:clamp(18px,2.4vw,30px);align-items:center}
+.pair-info h3{font-family:var(--font-serif);font-weight:600;font-size:clamp(23px,2.5vw,33px);line-height:1.15;letter-spacing:-.02em;margin:8px 0 10px}
+.pair-info h3 a{text-decoration:none}
+.tiles{padding:72px 0}
+.tiles-heading{font-family:var(--font-serif);font-weight:600;font-size:clamp(40px,6vw,76px);line-height:1.05;letter-spacing:-.03em;margin:12px 0 56px}
+.tiles-grid{display:grid;grid-template-columns:1fr;gap:48px}
+@media(min-width:750px){.tiles-grid{grid-template-columns:2fr 1fr;gap:clamp(28px,4vw,56px)}.tile--offset{margin-top:clamp(40px,6vw,88px)}}
+.tile{display:flex;flex-direction:column;min-width:0}
+.tile-art{background:#262422}
+
+.tile-art img{display:block;width:100%;height:auto}
+.tile-title{font-family:var(--font-serif);font-style:italic;font-weight:600;font-size:clamp(26px,3vw,34px);margin:20px 0 8px}
+.tile-credit{font-size:15.5px;line-height:1.6;color:var(--muted);margin:0}
+.band{padding:76px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
+@media(min-width:750px){.band{grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,72px)}}
+.band-copy{align-self:center;min-width:0}
+.band-title{font-family:var(--font-serif);font-weight:600;font-size:clamp(34px,4.4vw,56px);line-height:1.08;letter-spacing:-.02em;margin:14px 0 18px}
+.band-title em{font-style:italic}
+.band-sub{font-size:17px;margin:0 0 28px}
+.band-photos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,24px);align-items:start}
+.band-photos figure{margin:0}
+.band-photos img{display:block;width:100%;height:auto}
+
+body.home .method-link{border-bottom-color:var(--fg)}
+body.home .featured-link:hover,body.gallery-page .featured-link:hover{color:#fff}
+
+/* The bouquet frame is landscape and she sits right of center;
+   crop positions set for it, Dec 1. */
+
+/* Every link underline on the homepage is white. The editor
+   hates the gold lines. */
+body.home .featured-link, body.home .method-link{border-bottom-color:#fff}
+
+/* Photographs are shown whole, never cropped to a frame. On the Garden
+   page the flyer shares the lead photograph's measure, left-aligned
+   with it. (Aesthetic pass, Dec 8, 2026.) */
+
+.flyer img{width:100%;height:auto}
+
+/* A commissioned work's page: the work's field at the canvas's
+   own ratio, title centered, on black. */
+
+.tile-art a{color:inherit;text-decoration:none}
+
+/* ---------- Homepage (recorded model, Dec 2026) ----------
+   Compact header, single-column phone-first flow: featured
+   published issue with its original cover, latest published
+   Gallery feature, Hello Mr. Bailey, the exhibition preview,
+   a selective archive entry, then the Method/Masthead route.
+   Per Notion: Website — Design System & Information Architecture. */
+.home-identity{font-family:var(--font-serif);font-weight:600;font-size:clamp(24px,3.4vw,34px);line-height:1.15;letter-spacing:-.015em;margin:0;padding:44px 0 0}
+.home-lead{padding:52px 0 64px}
+.home-section{padding:64px 0;border-top:1px solid var(--line)}
+.home-cover{margin:26px 0 28px;max-width:540px}
+.home-cover img{display:block;width:100%;height:auto}
+.home-cover--sm{max-width:360px}
+.home-photo{margin:26px 0 28px;max-width:640px}
+.home-photo img{display:block;width:100%;height:auto}
+.home-photo figcaption{margin-top:12px;font-family:var(--font-mono);font-size:10px;line-height:1.55;color:var(--muted)}
+.home-title{font-family:var(--font-serif);font-weight:600;font-size:clamp(30px,4.6vw,46px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 10px}
+.home-title a{text-decoration:none}
+.home-sub{font-family:var(--font-serif);font-style:italic;font-size:19px;color:#c9c4bb;margin:0 0 12px}
+.home-section .journal-entry{padding-top:0;margin-top:40px}
+.home-section .journal-entry:first-child{margin-top:0}
+
+/* ---------- Article reading system (pass 4, Dec 2026) ----------
+   The five long-form pages (both issues, Hourglass, Ultima Ratio,
+   the Chloë Brink feature) read as articles, on the model of the
+   Times and The Atlantic: a single centered column of 680px, body
+   text in Newsreader at 20px on a 1.7 line, apparatus (kicker,
+   byline, captions, labels) in IBM Plex Mono, hairline rules, and
+   images allowed to break wider than the column on desktop.
+   Scoped to main.article so Method and Contact, which share the
+   reading frame, keep their own presentation. */
+main.article{max-width:var(--layout);padding:72px 24px 40px}
+main.article .section-label,
+main.article .page-title,
+main.article .issue-subtitle,
+main.article .page-standfirst,
+main.article .article-byline,
+main.article > .meta-list,
+main.article .abstract,
+main.article .credits-block,
+main.article .pdf-block,
+main.article .related,
+main.article .corrections-block{max-width:680px;margin-left:auto;margin-right:auto}
+main.article .page-title{font-size:clamp(34px,5vw,54px);line-height:1.1}
+main.article .issue-subtitle{font-size:21px;line-height:1.45;color:var(--text-soft)}
+main.article .page-standfirst{font-size:20px;line-height:1.55;color:var(--text-soft)}
+.article-byline{font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--text-mute);margin-top:22px;margin-bottom:0;padding-bottom:18px;border-bottom:1px solid var(--rule)}
+main.article .work-hero{max-width:680px;margin:36px auto 0}
+main.article > .meta-list{margin-top:40px;padding-bottom:22px;border-bottom:1px solid var(--rule)}
+main.article .abstract{margin-top:48px}
+main.article .abstract p{font-size:17.5px;line-height:1.65}
+main.article .prose{margin-top:56px}
+main.article .prose p{font-size:20px;line-height:1.7;max-width:680px;margin:0 auto 26px}
+main.article .prose section{margin-top:0}
+main.article .essay:first-of-type > section:first-of-type > p:first-of-type{font-size:22px;line-height:1.58}
+main.article .prose h2{font-family:var(--font-serif);font-size:24px;font-weight:600;letter-spacing:-.01em;line-height:1.25;color:var(--ink);max-width:680px;margin:52px auto 14px}
+main.article .prose h3{font-size:20px;max-width:680px;margin:40px auto 10px}
+main.article .prose blockquote{max-width:640px;margin:40px auto;padding-left:24px;border-left:2px solid var(--text-mute);font-size:19.5px;line-height:1.65}
+main.article .prose blockquote p{font-size:inherit;line-height:inherit;max-width:none;margin:0 0 12px}
+main.article .prose p.ref{font-size:15px;line-height:1.6}
+main.article .data-table{max-width:880px;margin-left:auto;margin-right:auto}
+main.article .feature-figure{max-width:880px;margin-left:auto;margin-right:auto}
+main.article .sheet-list{margin-left:auto;margin-right:auto}
+main.article .notes-section{margin-top:56px;border-top:1px solid var(--rule);padding-top:20px}
+main.article .prose .notes-section h2{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--text-mute);margin:0 auto var(--s2)}
+.corrections-block{margin-top:56px;border-top:1px solid var(--rule);padding-top:22px}
+.corrections-body{font-size:15.5px;line-height:1.6;color:var(--text-soft)}
+.corrections-body ul{margin:8px 0 0;padding-left:18px}
+.corrections-body li{margin:5px 0}
+.corrections-body p{margin:12px 0 0}
+.article-end{width:56px;border-top:2px solid var(--ink);margin:64px auto 0}
+main.article .related{margin-top:48px}
+/* ---------- Pass 6: Branson's sketches (Dec 8, 2026) ----------
+   The four main pages rebuilt to the editor's hand-drawn layouts:
+   homepage (isolated masthead, Garden block, paired artworks),
+   Journal (founding paper lead, pairs, Writings of the Gallery),
+   Gallery (photo row, the hang, read-the-writing rows), and
+   Method (pillars as columns, his three points, Contributor List). */
+
+/* Homepage: the isolated masthead, set apart at the top. */
+.home-masthead{padding:76px 0 4px;text-align:center}
+.home-wordmark{font-family:var(--font-display);font-weight:600;font-size:clamp(58px,11vw,108px);letter-spacing:-.03em;line-height:1;margin:0;font-optical-sizing:auto}
+.home-imprint{font-family:var(--font-mono);font-size:12px;letter-spacing:.22em;color:var(--muted);margin:16px 0 0}
+
+/* Homepage: Garden of Memory, text left and flyer right. */
+.home-garden{display:grid;grid-template-columns:1fr;gap:36px;align-items:center;padding:52px 0 64px}
+@media(min-width:720px){.home-garden{grid-template-columns:1fr 1.05fr;gap:clamp(36px,5vw,72px)}}
+.home-garden .home-photo{margin:0;max-width:none}
+.home-garden-text .home-title{margin-top:0}
+.home-byline{font-family:var(--font-serif);font-style:italic;font-size:19px;color:#c9c4bb;margin:0 0 14px}
+
+/* Paired artworks (homepage pair, Journal pairs): side by side on
+   desktop, stacked on phones. Artwork on top, words beneath. */
+.duo-grid{display:grid;grid-template-columns:1fr;gap:48px}
+@media(min-width:720px){.duo-grid{grid-template-columns:1fr 1fr;gap:clamp(32px,4.5vw,64px)}}
+@media(min-width:720px){.duo-grid--lead{grid-template-columns:.85fr 1fr}}
+.duo-card{min-width:0}
+.duo-card figure{margin:0 0 22px}
+.duo-card figure img{display:block;width:100%;height:auto}
+.duo-title{font-family:var(--font-serif);font-weight:600;font-size:clamp(26px,3.2vw,36px);line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}
+.duo-title a{text-decoration:none}
+.duo-sub{font-family:var(--font-serif);font-style:italic;font-size:18px;color:#c9c4bb;margin:0 0 10px}
+.duo-card .description{margin:0}
+.duo-card .credit{margin-top:16px}
+.duo-card .featured-link{margin-top:16px;padding-top:0}
+
+/* Journal: the founding paper leads, its artwork large. */
+.journal-lead{padding-bottom:64px;border-bottom:1px solid var(--rule)}
+.journal-lead .lead-figure{margin:30px 0 0;max-width:620px}
+.journal-lead .lead-figure img{display:block;width:100%;height:auto}
+.founding-line{font-family:var(--font-serif);font-style:italic;font-size:19px;color:var(--text-soft);margin:26px 0 0}
+.journal-pair{padding:64px 0;border-bottom:1px solid var(--rule)}
+.band-head{padding:64px 0 0}
+.band-head h2{font-family:var(--font-display);font-size:clamp(30px,4.5vw,44px);font-weight:600;letter-spacing:-.02em;margin:0;font-optical-sizing:auto}
+.band-meta{display:flex;justify-content:space-between;align-items:baseline;gap:18px;flex-wrap:wrap;margin-top:16px;padding-bottom:26px;border-bottom:1px solid var(--rule)}
+.band-archive{font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.journal-band-pair{padding:52px 0 8px}
+
+/* Gallery: the Ultima Ratio photographs in a row of three. */
+.photo-row{display:grid;grid-template-columns:1fr;gap:36px;padding:44px 0 8px}
+@media(min-width:720px){.photo-row{grid-template-columns:1fr 1fr 1fr;gap:clamp(20px,3vw,40px);align-items:start}}
+.photo-row .sheet-frame{margin:0}
+@media(min-width:720px){.photo-row--single{grid-template-columns:minmax(0,560px)}}
+.photo-row .sheet-frame img{display:block;width:100%;height:auto}
+.photo-row .sheet-frame figcaption{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;color:var(--muted);margin-top:10px}
+
+/* Gallery: a small cover beside the words "Read the writing". */
+.read-row{display:flex;gap:22px;align-items:center;padding:44px 0;border-bottom:1px solid var(--line)}
+.read-row .read-thumb{flex:0 0 84px;margin:0}
+.read-row .read-thumb img{display:block;width:100%;height:auto}
+.read-row .read-title{font-family:var(--font-serif);font-weight:600;font-size:clamp(24px,3vw,32px);line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}
+.read-row .read-title a{text-decoration:none}
+
+/* Method: the three pillars as columns. */
+.pillar-grid{display:grid;grid-template-columns:1fr;gap:44px;margin-top:56px}
+@media(min-width:720px){.pillar-grid{grid-template-columns:1fr 1fr 1fr;gap:clamp(28px,4vw,56px)}}
+.pillar p.pillar-num{font-family:var(--font-display);font-weight:600;font-size:clamp(44px,5vw,64px);line-height:1;letter-spacing:-.02em;margin:0;font-optical-sizing:auto}
+.pillar h2{font-family:var(--font-display);font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:600;letter-spacing:-.02em;margin:16px 0 12px;font-optical-sizing:auto}
+.pillar p{font-size:17.5px;line-height:1.65;color:var(--text-soft);margin:0;max-width:34ch}
+.method-points{margin:56px 0 0;padding:0 0 0 20px}
+.method-points li{font-size:18px;line-height:1.6;color:var(--text-soft);margin:0 0 10px}
+.method-contact{margin-top:48px;font-size:19px}
+
+@media(max-width:600px){
+  main.article{padding:52px 20px 32px}
+  main.article .prose p{font-size:18px;line-height:1.68}
+  main.article .essay:first-of-type > section:first-of-type > p:first-of-type{font-size:19.5px;line-height:1.6}
+  main.article .prose blockquote{font-size:18px;padding-left:18px}
+  main.article .issue-subtitle{font-size:19px}
+  main.article .page-standfirst{font-size:18.5px}
+}
+
+/* Editor-supplied isolated homepage masthead, December 8, 2026. */
+.home-masthead.home-masthead--editor{margin:0;padding:0 clamp(1rem,4vw,3rem);min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center}
+.home-masthead--editor img{display:block;width:100%;height:auto}
+.home .home-nav{justify-content:center}
+
+/* ---------- Journal-article format (Dec 8 night, Branson's direction) ----------
+   "The format for those issues should feel more like a academic journal."
+   The two issues read as journal articles, not magazine features: a running
+   head, a title block with author line and publication line, the abstract up
+   front, numbered sections, an appendix for the market data, and notes and
+   works cited gathered at the end. The cover becomes a small frontispiece
+   after the abstract instead of a hero. No words were added or rewritten:
+   the section numbers and the Appendix label are the only new text, and the
+   publication line reuses the front matter already on the page. The PDF
+   stays the edition of record, linked from the title block and the end. */
+main.article--journal .journal-running-head{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--text-mute);margin:0 0 28px;padding-bottom:14px;border-bottom:1px solid var(--rule);max-width:680px;margin-left:auto;margin-right:auto}
+main.article--journal .page-title{font-size:clamp(30px,4.4vw,44px);line-height:1.15}
+main.article--journal .article-byline{border-bottom:0;padding-bottom:0}
+main.article--journal .publication-line{font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--text-mute);margin:18px 0 0;padding-bottom:22px;border-bottom:1px solid var(--rule)}
+main.article--journal .publication-line a{color:inherit}
+main.article--journal .abstract{margin-top:40px;border-bottom:1px solid var(--rule);padding-bottom:28px}
+main.article--journal .abstract p{font-size:16.5px;line-height:1.65}
+main.article--journal .work-hero{max-width:340px;margin:40px auto 0}
+main.article--journal .work-hero figcaption{text-align:center}
+main.article--journal .prose{margin-top:48px}
+main.article--journal .prose p{font-size:18.5px;line-height:1.68;max-width:640px}
+main.article--journal .essay:first-of-type > section:first-of-type > p:first-of-type{font-size:18.5px;line-height:1.68}
+main.article--journal .prose h2{font-size:21px;margin:48px auto 14px;max-width:640px}
+main.article--journal .prose h3{font-size:18px;max-width:640px}
+main.article--journal .prose .notes-section h2{max-width:640px}
+main.article--journal .appendix-label{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--text-mute);margin:0 auto 10px;max-width:640px}
+main.article--journal .prose .data-table{font-size:15px}
+@media(max-width:600px){
+  main.article--journal .prose p{font-size:17.5px}
+  main.article--journal .essay:first-of-type > section:first-of-type > p:first-of-type{font-size:17.5px}
+  main.article--journal .work-hero{max-width:280px}
+}
+
+/* ---------- Pass 7: whole site black, Journal as a PDF stack (Dec 9, 2026) ----------
+   Editor's direction: the whole site stays on black for now, and the
+   Journal is super simple, PDF view only: the writings lined up
+   vertically, each opening its canonical PDF. Issues I and II sit
+   under Archive. The paper interior theme is gone; every page reads
+   on the black ground with bone text. */
+
+/* Contact form on the black ground. */
+.inquiry-form input,.inquiry-form select,.inquiry-form textarea{color:var(--fg)}
+.inquiry-form button{color:var(--fg);border-color:var(--fg)}
+.inquiry-form button:hover{background:var(--fg);color:var(--bg)}
+
+/* Journal: PDF entries side by side, stacking on phones. */
+.journal-stack{display:grid;grid-template-columns:1fr}
+@media(min-width:900px){.journal-stack{grid-template-columns:repeat(3,1fr);gap:56px}.journal-stack article{padding-top:8px;border-bottom:none}}
+.journal-stack article{padding:60px 0;border-bottom:1px solid var(--line)}
+.journal-stack article:first-child{padding-top:8px}
+.journal-stack figure{margin:0 0 22px;max-width:180px}
+.journal-stack figure img{display:block;width:100%;height:auto}
+.journal-stack .duo-title{margin-top:10px}
+.journal-stack .credit{margin-top:14px}
+.journal-stack .featured-link{margin-top:16px;padding-top:0}
+.archive-head{display:flex;align-items:center;gap:18px;padding:64px 0 0}
+.archive-head h2{font-family:var(--font-display);font-size:clamp(30px,4.5vw,44px);font-weight:600;letter-spacing:-.02em;margin:0;font-optical-sizing:auto}
+.archive-mark{height:40px;width:auto;display:block}
+.journal-stack .archive-entry:first-of-type{margin-top:8px}
+
+/* ---------- Pass 8: Chelsea Toni UX, continuity release (Dec 10, 2026) ----------
+   Branson's direction: apply Chelsea's current UX "in a way where you
+   don't mess up the continuity." Home is locked and untouched. Her
+   black-and-cream direction lands where Dot's plan placed it: Journal
+   and the quiet pages (Credits, About, Method, Contact) move to a
+   bone/cream ground with ink type, gray metadata, and navy
+   as accent only, never link text. Gallery, Garden, and artwork pages
+   keep the black hang. Structure, URLs, roster, PDF rule, and the
+   words-dominate-photos rule are unchanged. Palette from her Figma:
+   ink 141414, gray 555555, navy 1E2A4A, bone/cream, black. */
+body.cream-page{color-scheme:light;background:#F2EEE6;color:#191919}
+body.cream-page a:focus-visible,body.cream-page button:focus-visible,body.cream-page input:focus-visible,body.cream-page select:focus-visible,body.cream-page textarea:focus-visible{outline-color:#191919}
+body.cream-page .journal-header{border-bottom-color:#D8D0BE}
+body.cream-page .journal-header a{color:#191919}
+body.cream-page .journal-header nav a{color:#555555}
+body.cream-page .journal-header nav a:hover{color:#191919}
+body.cream-page .journal-header nav a[aria-current="page"]{color:#191919;border-bottom:2px solid #1A2945;padding-bottom:3px}
+body.cream-page .section-label,body.cream-page .category{color:#555555}
+body.cream-page .page-title{color:#191919}
+body.cream-page .page-title::after{content:"";display:block;width:56px;height:2px;background:#1A2945;margin-top:20px}
+body.cream-page .page-standfirst{color:#2B2B2B}
+body.cream-page .site-footer{border-top-color:#D8D0BE;color:#555555}
+body.cream-page .site-footer a{color:#191919}
+body.cream-page .site-footer a:hover{color:#000}
+
+/* Journal: editorial index on bone (Branson/Dot, Dec 10, 2026). One
+   readable column, one typographic row per work, no covers on this page:
+   the PDFs carry their own. Action column aligns to the title. */
+body.journal-page .journal-index{max-width:54rem}
+body.journal-page .index-section{font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#555555;margin:56px 0 8px}
+body.journal-page .index-archive{margin-top:56px;border-top:1px solid #CFC6B4}
+body.journal-page .index-archive .index-section{margin-top:28px}
+body.journal-page .index-row{display:grid;grid-template-columns:1fr;gap:14px;padding:24px 0;border-bottom:1px solid #D8D0BE}
+body.journal-page .index-row:last-child{border-bottom:none}
+@media(min-width:720px){body.journal-page .index-row{grid-template-columns:1fr 10rem;gap:32px}}
+body.journal-page .index-label{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#555555;margin:0 0 8px}
+body.journal-page .index-title{font-family:var(--font-serif);font-weight:600;font-size:clamp(24px,3vw,30px);line-height:1.15;letter-spacing:-.01em;color:#191919;margin:0}
+body.journal-page .index-title a{color:inherit;text-decoration:none}
+body.journal-page .index-title a:hover{text-decoration:underline;text-decoration-color:#1A2945;text-decoration-thickness:2px;text-underline-offset:5px}
+body.journal-page .index-sub{font-family:var(--font-serif);font-style:italic;font-size:17px;color:#555555;margin:6px 0 0}
+body.journal-page .index-credits{font-family:var(--font-mono);font-size:12px;line-height:1.9;color:#555555;margin:14px 0 0}
+body.journal-page .index-action{margin:0}
+@media(min-width:720px){body.journal-page .index-action{padding-top:30px;text-align:right}}
+body.journal-page .index-action a{display:inline-block;font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#191919;text-decoration:none;border-bottom:2px solid #1A2945;padding-bottom:4px}
+body.journal-page .index-action a:hover{color:#000;border-bottom-color:#191919}
+
+/* Credits / About / Method / Contact: quiet cream ground. */
+body.cream-page .team-group h2,body.cream-page .band-head h2{color:#191919}
+body.cream-page .team-list{border-top-color:#D8D0BE}
+body.cream-page .team-list li{border-bottom-color:#D8D0BE}
+body.cream-page .team-list .team-name{color:#191919}
+body.cream-page .team-list .team-role{color:#555555}
+body.cream-page .pillar{border-top:2px solid #1A2945;padding-top:22px}
+body.cream-page .pillar p.pillar-num{color:#191919}
+body.cream-page .pillar h2{color:#191919}
+body.cream-page .pillar p{color:#2B2B2B}
+body.cream-page .meta-list{border-top-color:#D8D0BE}
+body.cream-page .meta-list dt{color:#555555}
+body.cream-page .meta-list dd{color:#191919}
+body.cream-page .block-label{color:#555555}
+body.cream-page .credits-block p{color:#2B2B2B}
+body.cream-page .text-link{color:#191919;border-bottom-color:#1A2945}
+body.cream-page .text-link:hover{color:#000;border-bottom-color:#191919}
+body.cream-page .inquiry-form label{color:#555555}
+body.cream-page .inquiry-form input,body.cream-page .inquiry-form select,body.cream-page .inquiry-form textarea{color:#191919;background:rgba(255,255,255,.35);border-color:#B9B0A0}
+body.cream-page .inquiry-form button{color:#191919;border-color:#191919}
+body.cream-page .inquiry-form button:hover{background:#191919;color:#F2EEE6}
+body.cream-page .form-note{color:#555555}
+body.cream-page .prose h2{color:#191919}
+body.cream-page .prose p{color:#2B2B2B}
+
+/* Gallery / Garden: black hang kept; cleaner paired work links.
+   "View work" for the artwork, "Read PDF" for the writing. Gold/tan
+   is the underline accent only; link text stays bone. */
+.work-links{display:flex;gap:26px;flex-wrap:wrap;margin:18px 0 0}
+.work-link{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg);text-decoration:none;border-bottom:1px solid #F2EEE6;padding-bottom:4px}
+.work-link:hover{color:#fff;border-bottom-color:#fff}
+.read-row .credit{margin-top:6px}
+.tile .work-links{margin-top:16px}
+body.garden-page .rsvp-button{border-color:#F2EEE6}
+body.garden-page .rsvp-button:hover{background:#F2EEE6;color:#050506}
+body.garden-page .text-link{border-bottom-color:#F2EEE6}
+
+/* ---------- Homepage v6 (Dec 11, 2026): Dot's design direction ----------
+   A masthead, an exhibition invitation, three editorial entries.
+   Chelsea's restraint. Only three images on Home: Garden flyer,
+   Hello Mr. Bailey illustration, The Hourglass painting.
+   No Ava images. No brown, no gold font. Black / ink-blue navy
+   #1A2945 on cream; white on black. Newsreader editorial headings;
+   display face only for the wordmark; mono labels 12-13px.
+   All selectors scoped with the hp- prefix. */
+.hp-home{background:#050506;color:#191919;font-size:16px}
+.hp-wrap{width:min(100%,1280px);margin-inline:auto;padding-inline:40px}
+.hp-label{font-family:var(--font-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#191919;margin:0 0 18px}
+.hp-label--light{color:#fff}
+.hp-link{font-size:15px;font-weight:600;color:#1A2945;text-decoration:none;border-bottom:1px solid #1A2945;padding-bottom:3px}
+.hp-link:hover{color:#191919;border-color:#191919}
+.hp-link--light{color:#fff;border-color:#fff}
+.hp-link--light:hover{color:#F2EEE6;border-color:#F2EEE6}
+.hp-link--small{font-size:13.5px;font-weight:500}
+.hp-action{margin:0}
+.hp-credits{font-size:13.5px;line-height:1.65;color:#191919;margin:0}
+.hp-section{padding:80px 0}
+.hp-bone{background:#F2EEE6;color:#191919}
+
+/* 1. Masthead */
+.hp-hero{background:#050506;color:#fff}
+.hp-hero-inner{display:flex;flex-direction:column;min-height:292px;padding-top:20px;padding-bottom:44px}
+.hp-topbar{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
+.hp-topmark{font-family:var(--font-display);font-size:18px;font-weight:600;letter-spacing:-.02em;color:#fff;text-decoration:none}
+.hp-nav{display:flex;gap:clamp(14px,2.6vw,32px);flex-wrap:wrap}
+.hp-nav a{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-decoration:none}
+.hp-nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.hp-masthead{margin:auto;width:68%;max-width:980px;padding-top:36px}
+.hp-masthead img{display:block;width:100%;height:auto;margin:-5.1% 0 -4.3%}
+
+/* 2. Garden of Memory */
+.hp-garden{padding:72px 0}
+.hp-garden-grid{display:grid;grid-template-columns:1fr auto;gap:clamp(40px,6vw,96px);align-items:center}
+.hp-garden-text{text-align:center;justify-self:center}
+.hp-garden-title{font-family:var(--font-editorial);font-weight:500;font-size:58px;line-height:1.05;letter-spacing:-.015em;margin:0 0 20px;color:#191919}
+.hp-garden-title em{font-style:italic;font-weight:400;color:#1A2945}
+.hp-credit-line{font-size:16px;margin:0 0 34px;color:#191919}
+.hp-garden-flyer{margin:0;width:400px}
+.hp-garden-flyer img{display:block;width:100%;height:auto}
+
+/* 3. Ultima Ratio, text only */
+.hp-ultima{background:#050506;color:#fff;padding:68px 0}
+.hp-ultima-title{font-family:var(--font-editorial);font-weight:500;font-size:46px;line-height:1.14;letter-spacing:-.01em;margin:0;max-width:17ch;color:#fff}
+.hp-ultima-title em{font-style:italic;font-weight:400;color:#fff}
+.hp-ultima-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:44px}
+.hp-ultima-credit{font-size:15px;margin:0;color:#F2EEE6}
+.hp-action--ultima{text-align:right;white-space:nowrap}
+
+/* 4. Hello Mr. Bailey */
+.hp-hello-band{background:#F2EEE6;color:#191919;padding:64px 0}
+.hp-hello{display:grid;grid-template-columns:176px 1fr;gap:clamp(32px,4.5vw,64px);align-items:center;margin-top:8px}
+.hp-hello-art{display:block}
+.hp-hello-art img{display:block;width:100%;height:auto;border:1px solid #191919}
+.hp-hello-title{font-family:var(--font-editorial);font-weight:500;font-size:40px;line-height:1.1;letter-spacing:-.01em;margin:0 0 10px;color:#191919}
+.hp-hello-title a{color:#191919;text-decoration:none}
+.hp-hello-title a:hover{color:#1A2945}
+.hp-hello-kind{font-family:var(--font-editorial);font-style:italic;font-weight:400;font-size:17px;margin:0 0 18px;color:#191919}
+.hp-hello-text .hp-action{margin-top:24px}
+
+/* 5. Commissioned Work: The Hourglass */
+.hp-commissioned-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:44px}
+.hp-commissioned-title{font-family:var(--font-editorial);font-weight:500;font-size:40px;line-height:1.1;letter-spacing:-.01em;margin:0;color:#191919}
+.hp-action--gallery{text-align:right;white-space:nowrap;padding-bottom:6px}
+.hp-hourglass{display:grid;grid-template-columns:58% 1fr;gap:clamp(32px,4.5vw,64px);align-items:end}
+.hp-hourglass-art{display:block}
+.hp-hourglass-art img{display:block;width:100%;height:auto}
+.hp-hourglass-caption{padding-bottom:4px}
+.hp-hourglass-title{font-family:var(--font-editorial);font-style:italic;font-weight:400;font-size:28px;line-height:1.15;margin:0 0 10px;color:#1A2945}
+.hp-hourglass-title a{color:#1A2945;text-decoration:none}
+.hp-hourglass-title a:hover{color:#191919}
+.hp-companion{margin:22px 0 0}
+
+/* 6. Contact + footer */
+.hp-contact{padding:64px 0 76px}
+.hp-contact .hp-wrap{border-top:1px solid rgba(25,25,25,.35);padding-top:56px}
+.hp-contact-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(40px,6vw,96px);align-items:start}
+.hp-contact-title{font-family:var(--font-editorial);font-weight:500;font-size:40px;line-height:1.12;letter-spacing:-.01em;margin:0 0 18px;color:#191919}
+.hp-contact-title em{font-style:italic;font-weight:400;color:#1A2945}
+.hp-contact-note{font-size:16px;line-height:1.6;margin:0;max-width:38ch;color:#191919}
+.hp-contact-side{padding-top:44px}
+.hp-link--email{font-size:18px}
+.hp-contact-address{margin:16px 0 0;font-size:14px}
+.hp-contact-address a{color:#1A2945;text-decoration:none}
+.hp-contact-address a:hover{text-decoration:underline;text-underline-offset:3px}
+.hp-footer{background:#050506;color:#F2EEE6;padding:44px 0 52px}
+.hp-footer-grid{display:grid;grid-template-columns:auto 1fr;gap:22px 48px;align-items:start}
+.hp-footer-mark{font-family:var(--font-display);font-size:24px;font-weight:600;letter-spacing:-.02em;color:#fff;text-decoration:none}
+.hp-footer .hp-nav{justify-self:end}
+.hp-footer p{font-size:13px;line-height:1.7;margin:0;color:#F2EEE6}
+.hp-footer p:last-child{justify-self:end;text-align:right}
+
+@media(max-width:760px){
+  .hp-wrap{padding-inline:20px}
+  .hp-section{padding:52px 0}
+  .hp-hero-inner{min-height:196px;padding-top:16px;padding-bottom:32px}
+  .hp-masthead{width:86%;padding-top:28px}
+  .hp-nav{gap:14px}
+  .hp-nav a{font-size:11px}
+  .hp-garden{padding:48px 0}
+  .hp-garden-grid{grid-template-columns:1fr;gap:40px}
+  .hp-garden-title{font-size:40px}
+  .hp-garden-flyer{width:min(100%,340px);justify-self:center}
+  .hp-ultima{padding:38px 0}
+  .hp-ultima-title{font-size:34px}
+  .hp-ultima-foot{flex-direction:column;align-items:flex-start;gap:20px;margin-top:32px}
+  .hp-action--ultima{text-align:left}
+  .hp-hello-band{padding:48px 0}
+  .hp-hello{grid-template-columns:92px 1fr;gap:22px;align-items:start}
+  .hp-hello-title{font-size:30px}
+  .hp-commissioned-head{margin-bottom:32px;flex-wrap:wrap;gap:12px}
+  .hp-action--gallery{text-align:left;padding-bottom:0}
+  .hp-commissioned-title{font-size:32px}
+  .hp-hourglass{grid-template-columns:1fr;gap:24px;align-items:start}
+  .hp-contact{padding:48px 0 56px}
+  .hp-contact .hp-wrap{padding-top:40px}
+  .hp-contact-grid{grid-template-columns:1fr;gap:32px}
+  .hp-contact-title{font-size:32px}
+  .hp-contact-side{padding-top:0}
+  .hp-footer-grid{grid-template-columns:1fr}
+  .hp-footer .hp-nav{justify-self:start}
+  .hp-footer p:last-child{justify-self:start;text-align:left}
+}
+
+/* ---------- Journal tab (Dec 11, 2026): printed contents page ----------
+   Chelsea cream bands + Playfair Display editorial headings (Dot
+   direction), text-only academic index. No images, no brown, no gold.
+   All selectors scoped with the jr- prefix. */
+.jr-page{background:#F2EEE6;color:#191919;font-size:16px;color-scheme:light}
+.jr-page a:focus-visible{outline-color:#1A2945}
+.jr-wrap{width:min(100%,1280px);margin-inline:auto;padding-inline:40px}
+.jr-header{background:#050506;color:#fff}
+.jr-topbar{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;padding-top:20px;padding-bottom:20px}
+.jr-topmark{font-family:var(--font-display);font-size:18px;font-weight:600;letter-spacing:-.02em;color:#fff;text-decoration:none}
+.jr-nav{display:flex;gap:clamp(14px,2.6vw,32px);flex-wrap:wrap}
+.jr-nav a{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-decoration:none}
+.jr-nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.jr-nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:4px}
+.jr-main{display:block}
+.jr-band{padding:0 0 72px}
+.jr-band--bone{background:#F2EEE6;color:#191919}
+.jr-band--deep{background:#F2EEE6;color:#191919;padding-top:56px}
+.jr-inner{max-width:980px}
+.jr-title{font-family:var(--font-editorial);font-weight:500;font-size:56px;line-height:59px;letter-spacing:-.01em;text-align:left;margin:48px 0 32px;color:#191919}
+.jr-section{font-family:var(--font-sans);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#191919;margin:0;padding-bottom:14px;border-bottom:1px solid rgba(25,25,25,.55)}
+.jr-row{display:grid;grid-template-columns:1fr 112px;gap:28px;padding:24px 0;border-bottom:1px solid rgba(25,25,25,.18)}
+.jr-row:last-child{border-bottom:none}
+.jr-label{font-family:var(--font-sans);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#191919;margin:0 0 6px}
+.jr-entry-title{font-family:var(--font-editorial);font-weight:500;font-size:30px;line-height:34px;letter-spacing:-.005em;margin:0;color:#191919}
+.jr-entry-title--issue{font-size:34px;line-height:38px}
+.jr-entry-title a{color:#191919;text-decoration:none}
+.jr-entry-title a:hover{color:#1A2945}
+.jr-sub{font-family:var(--font-editorial);font-style:italic;font-weight:400;font-size:17px;line-height:23px;color:#1A2945;margin:6px 0 0}
+.jr-credits{font-family:var(--font-sans);font-size:14px;line-height:21px;color:#191919;margin:10px 0 0}
+.jr-action{margin:0;text-align:right;white-space:nowrap;padding-top:26px}
+.jr-action a{font-family:var(--font-sans);font-size:14px;font-weight:600;color:#1A2945;text-decoration:underline;text-underline-offset:4px}
+.jr-action a:hover{color:#191919}
+@media(max-width:720px){
+  .jr-wrap{padding-inline:20px}
+  .jr-topbar{padding-top:16px;padding-bottom:16px}
+  .jr-nav{gap:14px}
+  .jr-nav a{font-size:11px}
+  .jr-band{padding-bottom:48px}
+  .jr-band--deep{padding-top:32px}
+  .jr-title{font-size:40px;line-height:44px;margin:36px 0 28px}
+  .jr-row{grid-template-columns:1fr;gap:0;padding:20px 0}
+  .jr-entry-title{font-size:26px;line-height:30px}
+  .jr-entry-title--issue{font-size:28px;line-height:32px}
+  .jr-action{margin:4px 0 0;padding-top:0;text-align:left}
+  .jr-action a{display:inline-flex;align-items:center;min-height:44px}
+}
+
+/* ---------- Homepage v7 (Dec 11, 2026): isolated masthead + spacing ----------
+   Branson + Dot + Muse. Isolated first screen, Garden flyer left,
+   Ava photography restored, Hourglass single figure, footer stripped.
+   No brown, no gold font. Playfair headings. */
+.hp-hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:48px 20px 96px;box-sizing:border-box}
+.hp-hero-label{font-family:var(--font-mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#F2EEE6;margin:0 0 28px;text-align:center}
+.hp-hero .hp-masthead{margin:0;width:min(70vw,1020px);max-width:1020px;padding:0}
+.hp-hero-nav{position:absolute;left:0;right:0;bottom:0;height:76px;display:flex;align-items:center;justify-content:center;gap:clamp(18px,3.4vw,44px);border-top:1px solid rgba(242,238,230,.22);flex-wrap:wrap;padding-inline:16px;box-sizing:border-box}
+.hp-garden{padding:64px 0}
+.hp-garden-grid{max-width:1180px;grid-template-columns:auto 1fr;gap:clamp(48px,5vw,64px)}
+.hp-garden-text{text-align:center;justify-self:center}
+.hp-garden .hp-label{margin-bottom:16px}
+.hp-garden-title{font-size:54px;line-height:1.0;margin:0}
+.hp-credit-line{margin:8px 0 0}
+.hp-garden-dates{font-size:14.5px;margin:14px 0 0;color:#191919}
+.hp-garden .hp-action{margin-top:16px}
+.hp-rsvp{display:inline-flex;align-items:center;min-height:44px}
+.hp-ultima{padding:48px 0}
+.hp-ultima-grid{display:grid;grid-template-columns:1fr auto;gap:clamp(48px,5vw,64px);align-items:center}
+.hp-ultima-credit{margin-top:26px}
+.hp-action--ultima{text-align:left;margin-top:22px}
+.hp-ultima-photo{margin:0;width:242px}
+.hp-ultima-photo img{display:block;width:100%;height:auto;max-height:375px;object-fit:contain}
+.hp-ultima-photo figcaption{font-size:12.5px;color:#F2EEE6;margin-top:10px}
+.hp-hello-band{padding:38px 0}
+.hp-section.hp-bone{padding:64px 0}
+.hp-commissioned-head{margin-bottom:22px}
+.hp-hourglass{display:block}
+.hp-hourglass-art{width:72%;max-width:880px}
+.hp-hourglass-caption{margin-top:11px;padding:0}
+.hp-companion{margin-top:14px}
+.hp-contact{padding:38px 0 44px}
+.hp-contact .hp-wrap{padding-top:38px}
+@media(max-width:760px){
+  .hp-hero{padding-bottom:88px}
+  .hp-hero .hp-masthead{width:82vw}
+  .hp-hero-nav{height:72px;gap:16px}
+  .hp-hero-nav a{font-size:11px}
+  .hp-garden{padding:48px 0}
+  .hp-garden-grid{grid-template-columns:1fr;gap:18px}
+  .hp-garden-text{order:-1}
+  .hp-garden-title{font-size:39px}
+  .hp-garden-flyer{width:min(100%,340px);justify-self:center}
+  .hp-ultima{padding:40px 0}
+  .hp-ultima-grid{grid-template-columns:1fr;gap:28px}
+  .hp-ultima-photo{width:220px;justify-self:center}
+  .hp-hello-band{padding:36px 0}
+  .hp-section.hp-bone{padding:48px 0}
+  .hp-hourglass-art{width:100%}
+  .hp-hourglass-caption{margin-bottom:32px}
+  .hp-contact{padding:36px 0 44px}
+}
+
+/* ---------- Homepage v8 (Dec 11, 2026): elegant proportions ----------
+   Chelsea Figma reference: Garden words left, flyer right; painting
+   directly under the flyer on the same right edge; isolated masthead
+   with no label. Shared 1200px content grid. Playfair headings,
+   navy italics on cream, white on black. No brown, no gold font. */
+.hp-wrap{width:min(100%,1280px);padding-inline:40px}
+
+/* Masthead: artwork alone, nav in its own 56px row, one viewport */
+.hp-hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:0 20px 56px;box-sizing:border-box}
+.hp-hero .hp-masthead{margin:0;width:min(70vw,920px);max-width:920px;padding:0}
+.hp-hero-nav{height:56px}
+
+/* Garden: words left on the grid, flyer right, RSVP row level with flyer foot */
+.hp-garden{padding:76px 0}
+.hp-garden-grid{display:grid;grid-template-columns:380px 1fr;gap:64px;align-items:stretch}
+.hp-garden-text{text-align:left;justify-self:start;display:flex;flex-direction:column;justify-content:flex-end}
+.hp-garden .hp-label{margin:0 0 20px}
+.hp-garden-title{font-size:64px;line-height:.98;margin:0}
+.hp-credit-line{margin:8px 0 0;font-size:16px}
+.hp-garden-dates{margin:10px 0 0;font-size:14.5px}
+.hp-garden .hp-action{margin-top:14px}
+.hp-rsvp{display:inline-flex;align-items:flex-end;min-height:44px;padding-bottom:3px}
+.hp-garden-flyer{margin:0;width:430px;justify-self:end}
+.hp-garden-flyer img{display:block;width:100%;height:auto}
+
+/* Hourglass: painting under the flyer, same right edge, caption beneath */
+.hp-hourglass-band{background:#F2EEE6;color:#191919;padding:60px 0}
+.hp-commissioned-grid{display:grid;grid-template-columns:1fr 670px;gap:64px;align-items:start}
+.hp-commissioned-text{align-self:end;padding-bottom:168px}
+.hp-commissioned-text .hp-label{margin:0 0 16px}
+.hp-commissioned-title{font-size:38px;line-height:1.08;margin:0}
+.hp-commissioned-text .hp-action--gallery{text-align:left;margin-top:20px;padding:0}
+.hp-hourglass{margin:0;width:670px;max-width:100%;justify-self:end}
+.hp-hourglass-art{display:block;width:100%}
+.hp-hourglass-art img{display:block;width:100%;height:auto}
+.hp-hourglass-caption{margin-top:11px;padding:0}
+.hp-companion{margin-top:14px}
+
+/* Ultima / Hello / Contact rhythm */
+.hp-ultima{padding:48px 0}
+.hp-hello-band{padding:40px 0}
+.hp-contact{padding:40px 0 48px}
+.hp-contact .hp-wrap{padding-top:40px}
+
+@media(max-width:760px){
+  .hp-wrap{padding-inline:20px}
+  .hp-hero{min-height:85svh;padding-bottom:56px}
+  .hp-hero .hp-masthead{width:86vw}
+  .hp-hero-nav{height:56px;gap:16px}
+  .hp-garden{padding:36px 0}
+  .hp-garden-grid{grid-template-columns:1fr;gap:24px}
+  .hp-garden-text{text-align:center;justify-self:center;align-items:center}
+  .hp-garden-title{font-size:40px}
+  .hp-garden-flyer{width:min(100%,300px);justify-self:center}
+  .hp-hourglass-band{padding:32px 0}
+  .hp-commissioned-grid{grid-template-columns:1fr;gap:24px}
+  .hp-commissioned-text{align-self:start;padding-bottom:0}
+  .hp-commissioned-title{font-size:32px}
+  .hp-hourglass{width:100%;justify-self:stretch}
+  .hp-ultima{padding:36px 0}
+  .hp-hello-band{padding:32px 0}
+  .hp-contact{padding:32px 0 40px}
+  .hp-contact .hp-wrap{padding-top:32px}
+}
+.hp-garden-grid{max-width:none}
+.hp-garden-text{width:380px}
+.hp-garden .hp-label{margin-bottom:28px}
+.hp-credit-line{margin-top:14px}
+.hp-garden-dates{margin-top:12px}
+.hp-garden .hp-action{margin-top:20px}
+@media(max-width:760px){.hp-garden-text{width:auto}}
+.hp-garden-text{justify-content:flex-start;padding-top:258px;box-sizing:border-box}
+.hp-garden .hp-action{margin-top:auto}
+@media(max-width:760px){.hp-garden-text{padding-top:0}.hp-garden .hp-action{margin-top:20px}}
+
+/* ---------- Homepage v9 (Dec 11, 2026): Dot + Muse ----------
+   Order: masthead, Garden, Hourglass painting+essay, Hello,
+   Ultima/Ava, Contact, footer. Masthead + Garden unchanged. */
+/* Hourglass essay attached under painting, at painting width */
+.hp-essay{border-top:1px solid rgba(25,25,25,.35);margin-top:16px;padding-top:18px}
+.hp-essay-label{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 8px;color:#191919}
+.hp-essay-title{font-family:var(--font-editorial);font-style:italic;font-weight:400;font-size:24px;line-height:1.15;margin:0;color:#1A2945}
+.hp-essay-byline{font-size:14.5px;margin:6px 0 0;color:#191919}
+.hp-essay-action{margin-top:14px}
+/* Hello: bone ground, centered editorial spread */
+.hp-hello-band{background:#F2EEE6;color:#191919;padding:56px 0}
+.hp-hello{max-width:880px;margin-inline:auto;display:grid;grid-template-columns:260px 1fr;gap:48px;align-items:center}
+.hp-hello-art img{border:1px solid rgba(25,25,25,.45);box-shadow:none}
+.hp-hello-label{margin:0 0 16px}
+.hp-hello-title{font-size:52px;line-height:54px;margin:0}
+.hp-hello-kind{font-size:19px;color:#1A2945;margin:12px 0 20px}
+.hp-hello-text .hp-action{margin-top:26px}
+/* Ultima/Ava after Hello: tighter spread */
+.hp-ultima{padding:48px 0}
+.hp-ultima .hp-wrap{width:min(100%,980px)}
+.hp-ultima-grid{gap:60px}
+.hp-ultima-photo{width:240px}
+.hp-ultima-title{font-size:45px}
+@media(max-width:760px){
+  .hp-essay-title{font-size:22px}
+  .hp-hello-band{padding:40px 0}
+  .hp-hello{grid-template-columns:1fr;gap:0;justify-items:center;text-align:center}
+  .hp-hello-text{display:contents}
+  .hp-hello-label{order:0;margin:0 0 14px}
+  .hp-hello-title{order:1;font-size:36px;line-height:1.12}
+  .hp-hello-kind{order:2;margin:10px 0 16px}
+  .hp-hello-art{order:3;width:200px}
+  .hp-hello-text .hp-credits{order:4;margin:16px 0 0}
+  .hp-hello-text .hp-action{order:5;margin-top:16px}
+  .hp-ultima{padding:40px 0}
+  .hp-ultima-grid{gap:28px}
+  .hp-ultima-photo{width:215px}
+  .hp-ultima-title{font-size:34px}
+}
+
+/* ---------- Homepage v10 (Dec 11, 2026): proportion fixes ----------
+   Garden pairing tightened to a centered 960px spread; Hourglass as
+   one centered 700px plate with the essay cover artwork attached. */
+/* Garden: 960px spread, copy left, flyer right */
+.hp-garden-grid{max-width:960px;margin-inline:auto;grid-template-columns:390px 410px;gap:80px;justify-content:center;align-items:start}
+.hp-garden-text{width:390px;padding-top:220px}
+.hp-garden-title{font-size:68px;line-height:.98}
+.hp-garden .hp-action{margin-top:20px}
+.hp-garden-flyer{width:410px;justify-self:start}
+/* Hourglass: one centered plate, heading aligned to painting edges */
+.hp-plate{width:700px;max-width:100%;margin-inline:auto}
+.hp-plate-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:20px}
+.hp-plate-head .hp-label{margin:0 0 14px}
+.hp-plate-head .hp-action--gallery{margin:0;padding-bottom:4px;text-align:right}
+.hp-hourglass{width:700px;max-width:100%;justify-self:auto}
+.hp-essay{display:grid;grid-template-columns:112px 1fr;gap:20px;align-items:start}
+.hp-essay-cover{display:block}
+.hp-essay-cover img{display:block;width:112px;height:auto}
+.hp-essay-cover-credit{font-size:13px;margin:10px 0 0;color:#191919}
+@media(max-width:760px){
+  .hp-garden-grid{grid-template-columns:1fr;gap:24px;justify-items:center}
+  .hp-garden-text{width:auto;padding-top:0}
+  .hp-garden-title{font-size:40px}
+  .hp-garden-flyer{width:min(100%,300px);justify-self:center}
+  .hp-plate{width:100%}
+  .hp-plate-head{flex-wrap:wrap;gap:10px 24px}
+  .hp-hourglass{width:100%}
+  .hp-essay{grid-template-columns:80px 1fr;gap:14px}
+  .hp-essay-cover img{width:80px}
+}
+
+/* ---------- Homepage v11 mobile Garden (Dec 11, 2026) ----------
+   Branson: desktop damn near perfect, do not change. Mobile only:
+   artwork leads first, words underneath, left-aligned, not centered. */
+@media(max-width:760px){
+  .hp-garden-grid{grid-template-columns:1fr;gap:18px;justify-items:start}
+  .hp-garden-flyer{order:-1;width:min(100%,360px);justify-self:start}
+  .hp-garden-text{order:2;width:auto;padding-top:0;text-align:left;justify-self:start;align-items:flex-start}
+  .hp-garden .hp-label{margin:0 0 12px}
+  .hp-garden-title{font-size:40px;line-height:1.0}
+  .hp-garden .hp-credit-line{margin-top:10px}
+  .hp-garden-dates{margin-top:6px}
+  .hp-garden .hp-action{margin-top:16px}
+}
+
+/* ---------- Homepage v12 mobile Hello (Dec 11, 2026) ----------
+   Branson: "hello mr bailey as well" — same mobile treatment as
+   Garden. Desktop damn near perfect, do not change. Mobile only:
+   artwork leads first, words underneath, left-aligned, not centered. */
+@media(max-width:760px){
+  .hp-hello{grid-template-columns:1fr;gap:0;justify-items:start;text-align:left}
+  .hp-hello-art{order:-1;width:min(100%,340px);justify-self:start}
+  .hp-hello-art img{display:block;width:100%;height:auto}
+  .hp-hello-label{order:0;margin:18px 0 12px}
+  .hp-hello-title{order:1;font-size:36px;line-height:1.08}
+  .hp-hello-kind{order:2;margin:10px 0 0}
+  .hp-hello-text .hp-credits{order:3;margin:14px 0 0}
+  .hp-hello-text .hp-action{order:4;margin-top:16px}
+}
+
+/* ---------- Other pages match approved homepage (Dec 11, 2026) ----------
+   Branson approved the homepage perfect and wants the site out today;
+   the remaining pages take its language: Playfair Display headings,
+   ink #191919 and navy #1A2945 on cream, white/cream on black, no
+   brown, no gold. Homepage (hp-) and Journal (jr-) selectors are not
+   touched; the wordmark keeps Bodoni Moda. */
+/* Headings: Playfair Display replaces Bodoni Moda */
+.page-title,.prose h2,.team-group h2,.band-head h2,.pillar h2,.pillar p.pillar-num,.read-title{font-family:var(--font-editorial);font-weight:500;letter-spacing:-.01em}
+.tile-title{font-family:var(--font-editorial);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.page-title em{font-family:var(--font-editorial);font-style:italic;font-weight:400;color:#1A2945}
+/* Method pillars on black: cream rule (cream pages keep navy above) */
+.pillar{border-top:1px solid rgba(242,238,230,.35);padding-top:22px}
+body.cream-page .pillar{border-top:2px solid #1A2945}
+/* The Hourglass page: companion essay as a plate, cover small beside
+   the writing, painting dominant above */
+.companion-plate{margin-top:var(--s6)}
+.companion-entry{display:grid;grid-template-columns:140px 1fr;gap:24px;align-items:start;max-width:700px;margin-top:18px}
+.companion-cover{margin:0}
+.companion-cover img{display:block;width:140px;height:auto}
+.companion-cover figcaption{margin-top:10px;font-family:var(--font-mono);font-size:10px;line-height:1.55;color:var(--text-mute)}
+.companion-text .tile-title{margin-top:0}
+.companion-text .credit{margin-top:8px}
+/* Garden page: poster and Jungwon photograph proportionate, uncropped,
+   square corners; RSVP as an underlined link like the homepage */
+body.garden-page .garden-lead{max-width:520px}
+body.garden-page .garden-lead img{display:block;width:100%;height:auto;border-radius:0;object-fit:contain}
+body.garden-page .flyer{max-width:480px}
+body.garden-page .flyer img{display:block;width:100%;height:auto;border-radius:0;object-fit:contain}
+.rsvp-link{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:#F2EEE6;text-decoration:none;border-bottom:1px solid #F2EEE6;padding-bottom:3px}
+.rsvp-link:hover{color:#fff;border-color:#fff}
+/* Phone: header nav stacks like the Journal tab, no clipping */
+@media(max-width:760px){
+  .journal-header{flex-direction:column;align-items:flex-start;gap:10px;padding:14px 20px}
+  .journal-header nav{flex-wrap:wrap;gap:8px 16px}
+  .journal-header nav a{font-size:11px;letter-spacing:.08em}
+  .site-footer{flex-direction:column;gap:10px;line-height:1.7}
+  .companion-entry{grid-template-columns:96px 1fr;gap:16px}
+  .companion-cover img{width:96px}
+}
+
+/* ---------- Dot continuity refinements (Dec 11, 2026) ----------
+   Homepage, Journal, and Contact compositions are frozen. These rules
+   are scoped to the refined inner pages and carry the homepage's
+   proportions, hairlines, attached captions, and quiet hierarchy. */
+
+/* Gallery: one entry per work, each at its own proportion. */
+body.gallery-refined .gallery-main{max-width:1120px}
+body.gallery-refined .gallery-entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,420px);gap:clamp(36px,6vw,80px);align-items:center;padding:64px 0;border-top:1px solid rgba(242,238,230,.28)}
+body.gallery-refined .gallery-entry:first-of-type{margin-top:48px}
+body.gallery-refined .gallery-art{margin:0;min-width:0}
+body.gallery-refined .gallery-art img{display:block;width:100%;height:auto;object-fit:contain;border-radius:0}
+body.gallery-refined .gallery-art figcaption{margin-top:11px;font-size:13px;line-height:1.55;color:#F2EEE6}
+body.gallery-refined .gallery-art--bench{width:min(100%,420px)}
+body.gallery-refined .gallery-art--painting{width:min(100%,760px)}
+body.gallery-refined .gallery-art--cover{width:112px}
+body.gallery-refined .gallery-entry--essay{grid-template-columns:112px minmax(0,1fr);gap:28px;align-items:start}
+body.gallery-refined .gallery-entry-title{font-family:var(--font-editorial);font-weight:500;font-size:clamp(34px,4vw,48px);line-height:1.08;letter-spacing:-.01em;margin:14px 0 0;color:#F2EEE6}
+body.gallery-refined .gallery-entry-title em{font-style:italic;font-weight:400}
+body.gallery-refined .gallery-entry-sub{font-family:var(--font-editorial);font-style:italic;font-weight:400;font-size:24px;line-height:1.2;margin:8px 0 0;color:#F2EEE6}
+body.gallery-refined .gallery-entry-text .credit{margin-top:20px;color:#d5d0c9}
+
+/* Hourglass page: painting dominant, essay cover in its row. */
+body.hourglass-page .hourglass-main{max-width:1120px}
+body.hourglass-page .hourglass-painting{width:min(100%,960px);margin:48px 0 0}
+body.hourglass-page .hourglass-painting img{display:block;width:100%;height:auto;object-fit:contain;border-radius:0}
+body.hourglass-page .hourglass-painting figcaption{margin-top:11px;font-size:13px;line-height:1.55;color:#F2EEE6}
+body.hourglass-page .meta-list{max-width:960px}
+body.hourglass-page .companion-plate{max-width:960px;border-top:1px solid rgba(242,238,230,.28);padding-top:28px}
+body.hourglass-page .companion-entry{grid-template-columns:112px minmax(0,1fr);gap:24px;max-width:760px}
+body.hourglass-page .companion-cover img{width:112px;object-fit:contain;border-radius:0}
+body.hourglass-page .companion-cover figcaption{font-size:12px;color:#F2EEE6}
+
+/* Method: quiet numbered columns, credits as reference. */
+body.method-page .method-main{max-width:1120px}
+body.method-page .pillar-grid{gap:0;margin-top:64px;border-top:1px solid rgba(242,238,230,.28)}
+body.method-page .pillar{border-top:0;padding:28px 36px 8px 0}
+body.method-page .pillar+.pillar{border-left:1px solid rgba(242,238,230,.22);padding-left:36px}
+body.method-page .pillar p.pillar-num{font-size:34px;color:#F2EEE6}
+body.method-page .pillar h2{font-size:30px;margin-top:18px}
+body.method-page .method-credits{margin-top:88px;padding-top:8px;border-top:1px solid rgba(242,238,230,.28)}
+body.method-page .method-credits .band-head{padding-top:36px}
+body.method-page .method-credits .team-group{margin-top:44px}
+
+/* Team: ruled reference rows. */
+body.team-page .team-main{max-width:980px}
+body.team-page .team-group{margin-top:52px}
+body.team-page .team-group h2{font-size:30px}
+body.team-page .team-list{margin-top:20px}
+body.team-page .team-list li{align-items:baseline;padding:16px 0}
+body.team-page .team-list .team-name{font-family:var(--font-editorial);font-weight:500;font-size:21px;line-height:1.25}
+body.team-page .team-list .team-role{text-align:right;line-height:1.6}
+
+@media(max-width:760px){
+  body.gallery-refined .gallery-entry{grid-template-columns:1fr;gap:24px;padding:48px 0}
+  body.gallery-refined .gallery-entry:first-of-type{margin-top:36px}
+  body.gallery-refined .gallery-art--bench,body.gallery-refined .gallery-art--painting{width:100%}
+  body.gallery-refined .gallery-entry--essay{grid-template-columns:80px minmax(0,1fr);gap:18px;align-items:start}
+  body.gallery-refined .gallery-art--cover{width:80px}
+  body.gallery-refined .gallery-entry-title{font-size:34px}
+  body.hourglass-page .hourglass-painting{margin-top:36px}
+  body.hourglass-page .companion-entry{grid-template-columns:80px minmax(0,1fr);gap:18px}
+  body.hourglass-page .companion-cover img{width:80px}
+  body.method-page .pillar-grid{grid-template-columns:1fr;margin-top:48px}
+  body.method-page .pillar,body.method-page .pillar+.pillar{border-left:0;border-bottom:1px solid rgba(242,238,230,.22);padding:26px 0}
+  body.method-page .pillar:last-child{border-bottom:0}
+  body.method-page .method-credits{margin-top:64px}
+  body.team-page .team-list li{flex-direction:column;gap:3px;padding:15px 0}
+  body.team-page .team-list .team-role{text-align:left;padding-top:0}
+}
+body.gallery-refined .gallery-entry--hourglass{grid-template-columns:minmax(0,640px) minmax(260px,1fr);gap:clamp(36px,5vw,64px)}
+body.hourglass-page .meta-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 48px}
+body.hourglass-page .meta-list>div{min-width:0}
+body.hourglass-page .meta-list dd{margin-top:6px}
+@media(max-width:760px){
+  body.gallery-refined .gallery-entry--hourglass{grid-template-columns:1fr}
+  body.hourglass-page .meta-list{grid-template-columns:1fr;gap:16px}
+  body.hourglass-page .meta-list dd{margin:4px 0 0}
+}
+
+/* ---------- Method page rebuild (Dec 11, 2026) ----------
+   Short, honest, elegant: what the journal is, three open columns,
+   no duplicated roster (Credits owns it). Scoped to method-page. */
+body.method-page{background:#050506;color:#fff}
+body.method-page .method-main{max-width:1120px;padding-top:88px;padding-bottom:24px}
+body.method-page .page-title{font-family:var(--font-editorial);font-weight:500;font-size:60px;line-height:1.05;letter-spacing:-.01em;color:#fff;margin:0}
+body.method-page .method-opening{font-family:var(--font-serif);font-size:21px;line-height:1.55;color:#d5d0c9;max-width:55ch;margin:28px 0 0}
+body.method-page .method-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:72px}
+body.method-page .method-step{position:relative;padding-top:24px}
+body.method-page .method-step::before{content:"";position:absolute;top:0;left:0;width:44px;height:1px;background:rgba(242,238,230,.55)}
+body.method-page .method-step h2{font-family:var(--font-editorial);font-weight:500;font-size:26px;line-height:1.2;letter-spacing:-.01em;color:#fff;margin:0 0 14px}
+body.method-page .method-step h2 span{font-style:italic;font-weight:400;color:#F2EEE6}
+body.method-page .method-step p{font-family:var(--font-serif);font-size:17px;line-height:1.65;color:#d5d0c9;margin:0}
+body.method-page .method-finish{font-family:var(--font-serif);font-size:17px;line-height:1.6;color:#d5d0c9;margin:72px 0 0}
+body.method-page .method-finish a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(242,238,230,.65);padding-bottom:2px}
+body.method-page .method-finish a:hover{border-bottom-color:#fff}
+@media(max-width:760px){
+  body.method-page .method-main{padding-top:56px}
+  body.method-page .page-title{font-size:40px}
+  body.method-page .method-opening{font-size:20px;margin-top:22px}
+  body.method-page .method-steps{grid-template-columns:1fr;gap:24px;margin-top:52px}
+  body.method-page .method-step{padding-top:20px}
+  body.method-page .method-finish{margin-top:52px}
+}
+
+
+/* ---------- Final polish: one bone, one job per typeface (Dec 11, 2026) ---------- */
+:root{--bone:#F2EEE6;--ink:#191919;--navy:#1A2945;--hairline:#C9C4BB;--paper:#F2EEE6}
+body{font-family:var(--font-serif);font-size:17px;line-height:1.5;font-weight:400}
+p,li,dd,.prose p,.abstract p,.pdf-block p,.related li,.form-note,.method-opening,.method-step p,.method-finish{font-family:var(--font-serif);font-size:17px;line-height:1.5;font-weight:400;letter-spacing:normal;text-transform:none}
+body.method-page .method-opening{font-size:17px;line-height:1.5}
+body.method-page .method-step p,body.method-page .method-finish{font-size:17px;line-height:1.5}
+
+/* Playfair owns headings and feature titles; Bodoni remains wordmark-only. */
+h1,h2,h3,h4,.page-title,.prose h2,.prose h3,.team-group h2,.band-head h2,.archive-head h2,.pillar h2,.pillar p.pillar-num,.read-title,.tile-title,.jr-title,.jr-entry-title,.hp-garden-title,.hp-commissioned-title,.hp-hourglass-title,.hp-hello-title,.hp-ultima-title,.hp-contact-title,.method-step h2,.gallery-entry-title,.journal-entry h2,.pair-heading,.pair-info h3,.tiles-heading,.band-title,.home-title,.duo-title{font-family:var(--font-editorial);font-weight:500;font-style:normal}
+h1 em,h2 em,h3 em,h4 em,.page-title em,.hp-garden-title em,.hp-contact-title em,.hp-ultima-title em{font-family:var(--font-editorial);font-weight:400;font-style:italic}
+.hp-hello-kind,.hp-essay-title,.jr-sub{font-family:var(--font-editorial);font-weight:400;font-style:italic;color:var(--navy)}
+.journal-home,.jr-topmark,.hp-topmark,.hp-footer-mark,.wordmark-b,.mini-wordmark,.home-wordmark{font-family:var(--font-display)}
+
+/* Newsreader owns prose, credits, captions, and links. */
+.credit,.hp-credits,.hp-credit-line,.hp-essay-byline,.hp-essay-cover-credit,.hp-ultima-credit,.jr-credits,.tile-credit,.team-list .team-role,.meta-list dd,figcaption,.site-footer,.hp-footer p,.footer-line{font-family:var(--font-serif);font-size:15px;line-height:1.4;font-weight:400;letter-spacing:normal;text-transform:none}
+a{font-family:var(--font-serif);font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+h1 a,h2 a,h3 a,h4 a,.page-title a,.read-title a,.tile-title a,.jr-entry-title a,.hp-hello-title a,.hp-hourglass-title a{font-family:inherit;font-weight:inherit}
+.journal-home,.jr-topmark,.hp-topmark,.hp-footer-mark{text-decoration:none}
+.hp-link,.jr-action a,.text-link,.work-link,.rsvp-link,.method-finish a{font-family:var(--font-serif);font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;border-bottom:0;padding-bottom:0}
+.hp-link,.jr-action a,.hp-contact-address a,.jr-credits a{color:var(--navy)}
+.hp-link--light{color:#fff}
+.hp-link:hover,.jr-action a:hover{color:var(--ink)}
+.hp-link--light:hover{color:var(--bone)}
+
+/* IBM Plex Mono is apparatus only: navigation, labels, form labels. */
+nav a,.hp-nav a,.jr-nav a,.journal-header nav a,.section-label,.block-label,.abstract h2,.hp-label,.hp-essay-label,.jr-section,.jr-label,.category,.meta-list dt,.inquiry-form label,.data-table th{font-family:var(--font-mono);font-size:12px;line-height:1.4;font-weight:400;letter-spacing:.07em;text-transform:uppercase}
+nav a,.hp-nav a,.jr-nav a,.journal-header nav a{text-decoration:none}
+.inquiry-form input,.inquiry-form select,.inquiry-form textarea,.inquiry-form button{font-family:var(--font-serif);font-size:17px;line-height:1.5;font-weight:400;letter-spacing:normal;text-transform:none}
+
+/* One bone across every light surface; hairlines do the separating. */
+body.cream-page,.hp-bone,.hp-hourglass-band,.hp-hello-band,.jr-page,.jr-band--bone,.jr-band--deep{background:var(--bone);color:var(--ink)}
+.hp-hourglass-band,.hp-hello-band,.jr-band--deep{border-top:1px solid var(--hairline)}
+.hp-contact .hp-wrap,.hp-essay,.jr-section,.jr-row{border-color:var(--hairline)}
+body.cream-page .journal-header,body.cream-page .site-footer,body.cream-page .team-list,body.cream-page .team-list li,body.cream-page .meta-list{border-color:var(--hairline)}
+body.cream-page .inquiry-form input,body.cream-page .inquiry-form select,body.cream-page .inquiry-form textarea{border-color:var(--hairline);background:var(--bone);color:var(--ink)}
+body.cream-page .page-title::after,body.cream-page .pillar{border-color:var(--navy);background:var(--navy)}
+body.cream-page .journal-header nav a[aria-current="page"]{border-bottom-color:var(--navy)}
+.page-title em,.hp-garden-title em,.hp-contact-title em{color:var(--navy)}
+
+/* Hello credits sit quietly between subtitle and action. */
+.hp-hello-kind{margin:12px 0 0}
+.hp-hello-credits{margin:12px 0 0}
+.hp-hello-text .hp-action{margin-top:16px}
+
+/* Gallery: Ultima Ratio as a symmetrical two-photo spread. */
+.gallery-pair{display:grid;grid-template-columns:repeat(2,minmax(0,480px));gap:24px;justify-content:center;width:min(984px,100%);margin:44px auto 0}
+.gallery-pair-frame{margin:0;min-width:0}
+.gallery-pair-frame img{display:block;width:480px;max-width:100%;aspect-ratio:3/4;object-fit:cover}
+.gallery-pair-frame--bench img{object-position:50% 100%}
+.gallery-pair-frame--glass img{object-position:52% 50%}
+.gallery-pair-frame figcaption{margin-top:8px;font-family:var(--font-serif);font-size:14px;line-height:1.4;font-weight:400;letter-spacing:normal;text-transform:none;color:#F2EEE6}
+.gallery-pair-action{grid-column:1/-1;margin:0}
+@media(max-width:699px){
+  body.gallery-page .page-main{padding-inline:20px}
+  .gallery-pair{grid-template-columns:minmax(0,350px);gap:24px;width:min(350px,100%);margin-top:36px}
+  .gallery-pair-frame img{width:min(350px,100%)}
+  .gallery-pair-action{grid-column:auto}
+  .hp-hello-kind{margin:10px 0 0}
+  .hp-hello-text .hp-hello-credits{margin:12px 0 0}
+  .hp-hello-text .hp-action{margin-top:16px}
+}
+/* Final polish verification adjustments */
+.hp-home,.jr-page{font-size:17px;line-height:1.5}
+body .read-row .read-title,body .tile-title,body .prose h2,body .prose h3,body .team-group h2,body .band-head h2,body .archive-head h2,body .pillar h2,body .pillar p.pillar-num{font-family:var(--font-editorial);font-weight:500;font-style:normal}
+.work-link,.rsvp-link{font-size:15px;line-height:1.4;letter-spacing:normal;text-transform:none}
+.gallery-pair-frame img{height:auto}
+@media(min-width:1024px){
+  .gallery-pair{width:984px;max-width:none;margin-left:calc(50% - 492px)}
+  .gallery-pair-frame img{width:480px;height:640px}
+}
+@media(max-width:699px){
+  .gallery-pair-frame img{width:min(350px,100%);height:auto;aspect-ratio:3/4}
+}
+body.cream-page .section-label,body.cream-page .block-label,body.cream-page .meta-list dt,body.cream-page .inquiry-form label,body.cream-page .journal-header nav a{color:var(--ink)}
+body.cream-page .meta-list dd a,body.cream-page .text-link{color:var(--navy)}
+body figcaption,body .article-byline,body .plate-line,body .sheet-list .cap-maker,body .sheet-list .plate{font-family:var(--font-serif);font-size:15px;line-height:1.4;font-weight:400;letter-spacing:normal;text-transform:none}
+body .gallery-pair-frame figcaption{font-size:14px}
+
+/* ---------- Homepage Ultima arch (Dec 11, 2026) ----------
+   Ultima moves directly after Garden. Arch photograph shown whole
+   at natural ratio; copy centered against it; quiet italic credit. */
+.hp-home .hp-ultima{padding:64px 0}
+.hp-home .hp-ultima .hp-wrap{width:min(100%,920px);padding-inline:0}
+.hp-home .hp-ultima-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:64px;align-items:center}
+.hp-home .hp-ultima-text{align-self:center}
+.hp-home .hp-ultima-photo{width:340px;margin:0}
+.hp-home .hp-ultima-photo img{display:block;width:340px;height:auto;max-height:none;object-fit:contain}
+.hp-home .hp-ultima-photo figcaption{margin:10px 0 0;text-align:left;font-family:var(--font-serif);font-size:15px;line-height:1.4;font-style:italic;font-weight:400;letter-spacing:normal;text-transform:none;color:#D8D6D0}
+@media(max-width:1000px){
+  .hp-home .hp-ultima .hp-wrap{padding-inline:40px}
+}
+@media(max-width:760px){
+  .hp-home .hp-ultima{padding:48px 0}
+  .hp-home .hp-ultima .hp-wrap{padding-inline:20px}
+  .hp-home .hp-ultima-grid{grid-template-columns:1fr;gap:24px}
+  .hp-home .hp-ultima-photo{width:280px;justify-self:start}
+  .hp-home .hp-ultima-photo img{width:280px}
+}
+
+/* ---------- Homepage alternating previews (Dec 11, 2026) ----------
+   Garden flyer right; Ultima arch photograph left, aligned with the
+   Garden text edge; Hourglass centered; Hello text left, illustration
+   right. */
+.hp-home .hp-ultima .hp-wrap{width:min(100%,1280px);padding-inline:40px}
+.hp-home .hp-ultima-grid{max-width:960px;margin-inline:auto;display:grid;grid-template-columns:340px minmax(0,1fr);gap:64px;align-items:center}
+.hp-home .hp-ultima-photo{width:340px;margin:0;justify-self:start}
+.hp-home .hp-ultima-photo img{display:block;width:340px;height:auto;max-height:none;object-fit:contain}
+.hp-home .hp-ultima-text{align-self:center;text-align:left}
+.hp-home .hp-ultima-title{font-family:var(--font-editorial);font-weight:500;font-size:48px;line-height:1.08;letter-spacing:-.01em;margin:0;max-width:none;color:#fff}
+.hp-home .hp-ultima-subtitle{font-family:var(--font-editorial);font-weight:400;font-size:28px;line-height:1.2;margin:8px 0 0;color:#fff}
+.hp-home .hp-ultima-subtitle em{font-style:italic;font-weight:400;color:#fff}
+.hp-home .hp-ultima-credit{font-family:var(--font-serif);font-size:15px;line-height:1.4;font-style:italic;font-weight:400;margin:14px 0 0;color:#D8D6D0}
+.hp-home .hp-action--ultima{margin-top:18px;text-align:left}
+.hp-home .hp-hello{grid-template-columns:minmax(0,1fr) 260px}
+.hp-home .hp-hello-art{width:260px;justify-self:end}
+.hp-home .hp-hello-art img{display:block;width:260px;height:auto}
+@media(max-width:1000px){
+  .hp-home .hp-ultima .hp-wrap{padding-inline:40px}
+}
+@media(max-width:760px){
+  .hp-home .hp-ultima .hp-wrap{padding-inline:20px}
+  .hp-home .hp-ultima-grid{grid-template-columns:1fr;gap:20px;justify-items:start}
+  .hp-home .hp-ultima-photo{width:280px}
+  .hp-home .hp-ultima-photo img{width:280px}
+  .hp-home .hp-ultima-text{text-align:left}
+  .hp-home .hp-ultima-title{font-size:38px}
+  .hp-home .hp-ultima-subtitle{font-size:24px}
+  .hp-home .hp-hello{grid-template-columns:1fr;gap:0;justify-items:start;text-align:left}
+  .hp-home .hp-hello-text{display:contents}
+  .hp-home .hp-hello-label{order:0;margin:0 0 12px}
+  .hp-home .hp-hello-title{order:1}
+  .hp-home .hp-hello-kind{order:2;margin:10px 0 0}
+  .hp-home .hp-hello-art{order:3;width:min(100%,340px);justify-self:start;margin-top:20px}
+  .hp-home .hp-hello-art img{width:100%}
+  .hp-home .hp-hello-text .hp-credits{order:4;margin:16px 0 0}
+  .hp-home .hp-hello-text .hp-action{order:5;margin-top:16px}
+}
+
+/* ---------- Phone pass (Dec 11, 2026): below 700 only ----------
+   Desktop locked. Tighter rhythm, artwork at phone proportion,
+   invitation before flyer, aligned copy, consistent 20px gutters. */
+@media(max-width:699px){
+  .hp-wrap,.jr-wrap{padding-inline:20px}
+  .page-main{padding:44px 20px 24px}
+  .journal-header{padding:14px 20px}
+  .page-footer{margin:44px 20px 0}
+  .site-footer{gap:8px;padding:20px 0 28px;line-height:1.6}
+  .page-title{font-size:36px;line-height:1.08;margin:12px 0 8px}
+  .page-standfirst{font-size:16px;line-height:1.55;margin-top:14px}
+
+  /* Masthead: invitation arrives sooner */
+  .hp-hero{min-height:60svh;padding:0 20px 56px}
+  .hp-hero .hp-masthead{width:min(88vw,560px)}
+  .hp-hero-nav{height:52px;gap:14px;padding-inline:12px}
+  .hp-hero-nav a{font-size:11px}
+
+  /* Garden: invitation first, flyer as the plate after it */
+  .hp-garden{padding:40px 0 44px}
+  .hp-garden-grid{grid-template-columns:1fr;gap:22px;justify-items:start}
+  .hp-garden-text{order:0;width:auto;padding-top:0;text-align:left;justify-self:start;align-items:flex-start}
+  .hp-garden .hp-label{margin:0 0 12px}
+  .hp-garden-title{font-size:40px;line-height:1.0}
+  .hp-garden .hp-credit-line{margin-top:12px;font-size:15px}
+  .hp-garden-dates{margin-top:5px;font-size:15px}
+  .hp-garden .hp-action{margin-top:12px}
+  .hp-garden-flyer{order:1;width:min(280px,100%);justify-self:start}
+  .hp-garden-flyer img{width:100%}
+
+  /* Ultima: arch and copy share one left edge and measure */
+  .hp-home .hp-ultima{padding:44px 0}
+  .hp-home .hp-ultima .hp-wrap{padding-inline:20px}
+  .hp-home .hp-ultima-grid{grid-template-columns:1fr;gap:18px;justify-items:start}
+  .hp-home .hp-ultima-photo{width:min(260px,100%);justify-self:start}
+  .hp-home .hp-ultima-photo img{width:100%}
+  .hp-home .hp-ultima-text{width:min(300px,100%);text-align:left}
+  .hp-home .hp-ultima-text .hp-label{margin:0 0 12px}
+  .hp-home .hp-ultima-title{font-size:36px;line-height:1.08}
+  .hp-home .hp-ultima-subtitle{font-size:22px;line-height:1.22;margin-top:7px}
+  .hp-home .hp-ultima-credit{font-size:14px;margin-top:12px}
+  .hp-home .hp-action--ultima{margin-top:16px}
+
+  /* Hourglass: plate, caption, attached essay at phone scale */
+  .hp-hourglass-band{padding:40px 0 44px}
+  .hp-plate-head{margin-bottom:16px;gap:8px 20px;align-items:flex-end}
+  .hp-plate-head .hp-label{margin:0 0 10px}
+  .hp-commissioned-title{font-size:30px;line-height:1.1}
+  .hp-plate-head .hp-action--gallery{padding-bottom:2px}
+  .hp-hourglass-caption{margin-top:12px;margin-bottom:0}
+  .hp-hourglass-title{font-size:24px;margin:0 0 7px}
+  .hp-hourglass-caption .hp-credits{font-size:14px;line-height:1.45}
+  .hp-essay{grid-template-columns:68px minmax(0,1fr);gap:14px;margin-top:14px;padding-top:14px}
+  .hp-essay-cover img{width:68px}
+  .hp-essay-label{margin:0 0 6px}
+  .hp-essay-title{font-size:21px}
+  .hp-essay-byline{font-size:14px;margin-top:4px}
+  .hp-essay-cover-credit{font-size:12.5px;margin-top:6px}
+  .hp-essay-action{margin-top:10px}
+
+  /* Hello: story title first, illustration at reading size */
+  .hp-hello-band{padding:40px 0 44px}
+  .hp-home .hp-hello{grid-template-columns:1fr;gap:0;justify-items:start;text-align:left}
+  .hp-home .hp-hello-text{display:contents}
+  .hp-home .hp-hello-label{order:0;margin:0 0 12px}
+  .hp-home .hp-hello-title{order:1;font-size:34px;line-height:1.1}
+  .hp-home .hp-hello-kind{order:2;font-size:17px;margin:9px 0 0}
+  .hp-home .hp-hello-art{order:3;width:min(210px,100%);justify-self:start;margin-top:18px}
+  .hp-home .hp-hello-art img{width:100%}
+  .hp-home .hp-hello-text .hp-credits{order:4;font-size:14px;margin:14px 0 0}
+  .hp-home .hp-hello-text .hp-action{order:5;margin-top:14px}
+
+  /* Home contact + footer */
+  .hp-contact{padding:36px 0 40px}
+  .hp-contact .hp-wrap{padding-top:28px}
+  .hp-contact-grid{grid-template-columns:1fr;gap:20px}
+  .hp-contact-title{font-size:32px;margin:0 0 12px}
+  .hp-contact-note{font-size:15px;line-height:1.55}
+  .hp-contact-side{padding-top:0}
+  .hp-contact-address{margin-top:10px}
+  .hp-footer{padding:36px 0 40px}
+  .hp-footer-grid{grid-template-columns:1fr;gap:16px}
+  .hp-footer .hp-nav{justify-self:start;gap:14px;flex-wrap:wrap}
+  .hp-footer p:last-child{justify-self:start;text-align:left}
+
+  /* Gallery interior: pair at 300, quieter rows and tiles */
+  body.gallery-page .page-main{padding-inline:20px}
+  .gallery-pair{grid-template-columns:minmax(0,300px);gap:20px;width:min(300px,100%);margin:28px 0 0;justify-content:start}
+  .gallery-pair-frame img{width:min(300px,100%);height:auto;aspect-ratio:3/4}
+  .gallery-pair-frame figcaption{margin-top:7px;font-size:13.5px}
+  .gallery-pair-action{grid-column:auto;margin-top:2px}
+  .read-row{gap:16px;padding:30px 0;align-items:flex-start}
+  .read-row .read-thumb{flex-basis:68px}
+  .read-row .read-title{font-size:24px;margin:0 0 6px}
+  .read-row .credit{font-size:14px;line-height:1.45}
+  .tiles{padding:36px 0 8px}
+  .tiles-grid{gap:36px}
+  .tile-title{font-size:26px;margin:14px 0 6px}
+  .tile-credit{font-size:14px;line-height:1.5}
+  .work-links{margin-top:12px}
+
+  /* Journal interior: contents-page titles at phone scale */
+  .jr-topbar{padding-top:14px;padding-bottom:14px;gap:10px}
+  .jr-nav{gap:13px}
+  .jr-nav a{font-size:11px}
+  .jr-band{padding-bottom:40px}
+  .jr-band--deep{padding-top:28px}
+  .jr-title{font-size:38px;line-height:42px;margin:32px 0 24px}
+  .jr-row{grid-template-columns:1fr;gap:0;padding:18px 0}
+  .jr-entry-title{font-size:25px;line-height:29px}
+  .jr-entry-title--issue{font-size:27px;line-height:31px}
+  .jr-sub{font-size:16px;line-height:22px;margin-top:5px}
+  .jr-credits{font-size:14px;line-height:20px;margin-top:8px}
+  .jr-action{margin:2px 0 0;padding-top:0;text-align:left}
+  .jr-action a{display:inline-flex;align-items:center;min-height:40px}
+
+  /* Contact interior + other interiors: gaps, not sprawl */
+  .credits-block{margin-top:36px}
+  .meta-list{grid-template-columns:1fr;gap:2px 0;margin-top:18px;padding-top:16px}
+  .meta-list dd{margin:0 0 8px}
+  .inquiry-form{margin-top:18px}
+  .inquiry-form label{margin:18px 0 7px}
+  .inquiry-form input,.inquiry-form select,.inquiry-form textarea{padding:11px 12px}
+  .inquiry-form textarea{min-height:128px}
+  .inquiry-form button{margin-top:20px;width:100%}
+  .form-note{margin-top:12px;font-size:14px}
+  body.method-page .method-main{padding-top:44px;padding-bottom:16px}
+  body.method-page .page-title{font-size:38px}
+  body.method-page .method-opening{font-size:16px;margin-top:18px}
+  body.method-page .method-steps{gap:20px;margin-top:40px}
+  body.method-page .method-step{padding-top:18px}
+  body.method-page .method-step h2{font-size:23px;margin-bottom:10px}
+  body.method-page .method-step p,body.method-page .method-finish{font-size:16px}
+  body.method-page .method-finish{margin-top:40px}
+  body.team-page .team-group{margin-top:40px}
+  body.team-page .team-group h2{font-size:26px}
+  body.team-page .team-list li{flex-direction:column;gap:2px;padding:13px 0}
+  body.team-page .team-list .team-name{font-size:19px}
+  body.team-page .team-list .team-role{text-align:left;padding-top:0;font-size:14px}
+  body.hourglass-page .hourglass-painting{margin-top:30px}
+  .companion-entry{grid-template-columns:68px minmax(0,1fr);gap:14px}
+  .companion-cover img{width:68px}
+}
+
+/* ---------- Home finish: Ava mat + black essay band ---------- */
+.hp-home .hp-ultima-photo{box-sizing:border-box;width:340px;padding:8px;background:#F2EEE6;border-radius:0;box-shadow:none}
+.hp-home .hp-ultima-photo img{box-sizing:border-box;display:block;width:100%;height:auto;border:1px solid #191919;border-radius:0;box-shadow:none;object-fit:contain}
+.hp-hourglass-band{padding-bottom:0}
+.hp-essay-band{background:#050506;color:#F1F0EB;margin-top:28px;padding:28px 0}
+.hp-essay-band .hp-essay{box-sizing:border-box;width:700px;max-width:calc(100% - 40px);margin:0 auto;padding:0;border-top:0;display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;align-items:start}
+.hp-essay-band .hp-essay-cover img{display:block;width:112px;height:auto}
+.hp-essay-band .hp-essay-label{color:#D8D6D0}
+.hp-essay-band .hp-essay-title{color:#F1F0EB}
+.hp-essay-band .hp-essay-byline,.hp-essay-band .hp-essay-cover-credit{color:#D8D6D0}
+.hp-essay-band .hp-essay-action a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:699px){
+  .hp-home .hp-ultima-photo{width:min(260px,100%);padding:6px}
+  .hp-essay-band{margin-top:24px;padding:24px 0}
+  .hp-essay-band .hp-essay{width:auto;max-width:none;margin-inline:20px;grid-template-columns:68px minmax(0,1fr);gap:14px}
+  .hp-essay-band .hp-essay-cover img{width:68px}
+}
+
+/* ---------- Blend finish + Gallery mobile wall labels ---------- */
+.hp-home .hp-ultima{background:#15171A}
+.hp-home .hp-ultima-photo{box-sizing:border-box;width:340px;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+.hp-home .hp-ultima-photo img{box-sizing:border-box;display:block;width:100%;height:auto;border:0;border-radius:0;box-shadow:none;object-fit:contain}
+.hp-hourglass-band{padding-bottom:0}
+.hp-essay-band{background:#F2EEE6;color:#191919;margin-top:16px;padding:0 0 32px}
+.hp-essay-band .hp-essay{box-sizing:border-box;width:700px;max-width:calc(100% - 40px);margin:0 auto;padding:16px 0 0;border-top:1px solid rgba(25,25,25,.25);display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;align-items:start}
+.hp-essay-band .hp-essay-cover img{display:block;width:112px;height:auto}
+.hp-essay-band .hp-essay-label{color:#191919}
+.hp-essay-band .hp-essay-title{color:#191919}
+.hp-essay-band .hp-essay-byline,.hp-essay-band .hp-essay-cover-credit{color:#191919}
+.hp-essay-band .hp-essay-action a{color:#1A2945;text-decoration:underline;text-underline-offset:3px}
+.wall-credit-mobile{display:none}
+@media(max-width:699px){
+  .hp-home .hp-ultima-photo{width:min(260px,100%);padding:0}
+  .hp-essay-band{margin-top:16px;padding:0 0 24px}
+  .hp-essay-band .hp-essay{width:auto;max-width:none;margin-inline:20px;padding-top:16px;grid-template-columns:68px minmax(0,1fr);gap:14px}
+  .hp-essay-band .hp-essay-cover img{width:68px}
+
+  /* Gallery: text as wall labels; images and desktop untouched */
+  body.gallery-page .page-main{padding:40px 20px 24px}
+  body.gallery-page .section-label{font-family:var(--font-mono);font-size:11px;line-height:1.4;letter-spacing:.07em;text-transform:uppercase;margin:0}
+  body.gallery-page .page-title{font-size:36px;line-height:39px;margin:12px 0 0}
+  body.gallery-page .gallery-pair{margin-top:32px;gap:32px}
+  body.gallery-page .gallery-pair-frame figcaption{margin-top:12px;font-family:var(--font-serif);font-size:15px;line-height:21px;font-weight:400;letter-spacing:normal;text-transform:none;color:#D8D6D0}
+  body.gallery-page .wall-plate,body.gallery-page .wall-credit{display:block}
+  body.gallery-page .wall-sep,body.gallery-page .wall-credit-desktop,body.gallery-page .link-arrow{display:none}
+  body.gallery-page .wall-credit-mobile{display:inline}
+  body.gallery-page .wall-credit{margin-top:8px}
+  body.gallery-page .gallery-pair-action{margin-top:0}
+  body.gallery-page .read-row{margin-top:32px;padding:32px 0 0;border-top:1px solid rgba(242,238,230,.22);border-bottom:0;gap:16px;align-items:flex-start}
+  body.gallery-page .read-row--ultima .read-title{display:none}
+  body.gallery-page .read-row .read-title{font-size:26px;line-height:30px;margin:0 0 8px}
+  body.gallery-page .read-row .credit{font-family:var(--font-serif);font-size:15px;line-height:21px;margin:0;color:#D8D6D0}
+  body.gallery-page .tiles{margin-top:32px;padding:32px 0 0;border-top:1px solid rgba(242,238,230,.22)}
+  body.gallery-page .tiles-grid{gap:32px}
+  body.gallery-page .tile-title{font-size:26px;line-height:30px;margin:12px 0 8px}
+  body.gallery-page .tile-credit{font-family:var(--font-serif);font-size:15px;line-height:21px;margin:0;color:#D8D6D0}
+  body.gallery-page .tile-artist,body.gallery-page .tile-commissioner{display:block}
+  body.gallery-page .tile-sep{display:none}
+  body.gallery-page .work-links{gap:24px;margin-top:8px}
+  body.gallery-page .work-link{display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-serif);font-size:16px;line-height:1.4;font-weight:500;letter-spacing:normal;text-transform:none;text-decoration:underline;text-underline-offset:4px}
+}
+
+/* Phone Ultima: invitation text first, photograph below */
+@media(max-width:699px){
+  .hp-home .hp-ultima{background:#15171A;padding:32px 0}
+  .hp-home .hp-ultima .hp-wrap{padding-inline:20px}
+  .hp-home .hp-ultima-grid{grid-template-columns:1fr;gap:20px;justify-items:start}
+  .hp-home .hp-ultima-text{order:1;width:min(300px,100%);text-align:left}
+  .hp-home .hp-ultima-subtitle em{white-space:nowrap}
+  .hp-home .hp-ultima-photo{order:2;width:min(260px,100%);justify-self:start;padding:0;background:transparent;border:0;box-shadow:none}
+  .hp-home .hp-ultima-photo img{display:block;width:100%;height:auto;border:0;box-shadow:none;object-fit:contain}
+}
+
+/* Gallery Crown closing note */
+body.gallery-page .crown-note{margin-top:24px;padding:0 0 24px;border-top:0;border-bottom:1px solid rgba(242,238,230,.22);gap:20px;align-items:flex-start}
+body.gallery-page .crown-note .read-thumb{flex:0 0 72px}
+body.gallery-page .crown-note .read-thumb img{display:block;width:72px;height:auto;object-fit:contain}
+body.gallery-page .crown-note .credit{margin:0;font-family:var(--font-serif);font-size:15px;line-height:21px;color:#D8D6D0}
+body.gallery-page .crown-note .work-links{margin:8px 0 0}
+body.gallery-page .crown-note .work-link{display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-serif);font-size:15px;line-height:21px}
+@media(max-width:699px){
+  body.gallery-page .crown-note{margin-top:24px;padding:0 0 24px;border-top:0;gap:12px}
+  body.gallery-page .crown-note .read-thumb{flex-basis:56px}
+  body.gallery-page .crown-note .read-thumb img{width:56px}
+}
+@media(max-width:699px){body.gallery-page .crown-note + .tiles{border-top:0}}
+
+/* Final consolidation: one footer, tighter voids */
+.hp-footer{margin-top:0}
+body.cream-page .hp-footer,body.jr-page .hp-footer{background:#F2EEE6;color:#191919;border-top:1px solid #C9C4BB}
+body.cream-page .hp-footer-mark,body.jr-page .hp-footer-mark{color:#191919}
+body.cream-page .hp-footer .hp-nav a,body.jr-page .hp-footer .hp-nav a{color:#191919}
+body.cream-page .hp-footer p,body.jr-page .hp-footer p{color:#191919}
+.hp-footer .hp-wrap{max-width:1280px;margin-inline:auto;padding-inline:40px}
+@media(max-width:760px){.hp-footer .hp-wrap{padding-inline:20px}}
+body.method-page .method-main{padding-top:56px;padding-bottom:8px}
+body.method-page .method-steps{margin-top:48px}
+body.method-page .method-finish{margin-top:48px}
+@media(max-width:760px){body.method-page .method-main{padding-top:40px}body.method-page .method-steps{margin-top:36px}body.method-page .method-finish{margin-top:36px}}
+.jr-band{padding-bottom:40px}
+.jr-band--deep{padding-top:36px}
+.jr-title{margin:36px 0 24px}
+.jr-row{padding:20px 0}
+body.gallery-page .page-main{padding-bottom:8px}
+body.gallery-page .tiles{margin-top:40px}
+body.gallery-page .read-row:last-of-type{padding-bottom:24px}
+.hp-contact{padding:48px 0 56px}
+.hp-contact .hp-wrap{padding-top:40px}
+.hp-contact-title{margin-bottom:14px}
