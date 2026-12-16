@@ -1442,6 +1442,7 @@ body .gallery-pair-frame figcaption{font-size:14px}
   body.gallery-page .section-label{font-family:var(--font-mono);font-size:11px;line-height:1.4;letter-spacing:.07em;text-transform:uppercase;margin:0}
   body.gallery-page .page-title{font-size:36px;line-height:39px;margin:12px 0 0}
   body.gallery-page .gallery-pair{margin-top:32px;gap:32px}
+  body.gallery-page .gallery-pair-frame--bench{display:none}
   body.gallery-page .gallery-pair-frame figcaption{margin-top:12px;font-family:var(--font-serif);font-size:15px;line-height:21px;font-weight:400;letter-spacing:normal;text-transform:none;color:#D8D6D0}
   body.gallery-page .wall-plate,body.gallery-page .wall-credit{display:block}
   body.gallery-page .wall-sep,body.gallery-page .wall-credit-desktop,body.gallery-page .link-arrow{display:none}
