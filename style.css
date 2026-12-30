@@ -784,10 +784,9 @@ body.garden-page .text-link{border-bottom-color:#F2EEE6}
   .hp-hero-nav{height:72px;gap:16px}
   .hp-hero-nav a{font-size:11px}
   .hp-garden{padding:48px 0}
-  .hp-garden-grid{grid-template-columns:1fr;gap:18px}
-  .hp-garden-text{order:-1}
-  .hp-garden-title{font-size:39px}
-  .hp-garden-flyer{width:min(100%,340px);justify-self:center}
+  .hp-garden-grid{grid-template-columns:1.05fr .95fr;gap:20px;align-items:center}
+  .hp-garden-title{font-size:32px}
+  .hp-garden-flyer{width:100%;justify-self:center}
   .hp-ultima{padding:40px 0}
   .hp-ultima-grid{grid-template-columns:1fr;gap:28px}
   .hp-ultima-photo{width:220px;justify-self:center}
@@ -1510,3 +1509,99 @@ body.gallery-page .read-row:last-of-type{padding-bottom:24px}
 .hp-contact{padding:48px 0 56px}
 .hp-contact .hp-wrap{padding-top:40px}
 .hp-contact-title{margin-bottom:14px}
+
+/* Old Soldier Dec 30: text beside portrait on phone too */
+@media(max-width:760px){
+  .hp-garden-grid{grid-template-columns:1.05fr .95fr;gap:18px;justify-items:stretch;align-items:center}
+  .hp-garden-text{order:0;width:auto;padding-top:0;text-align:left;justify-self:start;align-items:flex-start}
+  .hp-garden-title{font-size:30px}
+  .hp-garden-flyer{order:1;width:100%;justify-self:end}
+}
+
+.hp-exhibition-line{margin-top:36px;padding-top:18px;border-top:1px solid rgba(25,25,25,.18);font-size:13px;line-height:1.6;color:#191919}
+.hp-exhibition-line p{margin:0}
+@media(max-width:760px){
+  .hp-garden-title{font-size:30px}
+  .hp-credit-line{font-size:15px}
+  .hp-exhibition-line{margin-top:28px;font-size:12.5px}
+}
+
+/* Old Soldier portrait larger in scale */
+.hp-garden-grid{grid-template-columns:390px 520px}
+.hp-garden-flyer{width:520px}
+@media(max-width:760px){
+  .hp-garden-grid{grid-template-columns:.82fr 1.18fr;gap:16px}
+  .hp-garden-flyer{width:100%}
+  .hp-garden-title{font-size:27px}
+}
+@media(max-width:760px){
+  .hp-garden .hp-label{font-size:9.5px;letter-spacing:.18em;white-space:nowrap}
+  .hp-garden .hp-action a{font-size:13px;white-space:nowrap}
+  .hp-garden-dates{font-size:13px}
+}
+@media(max-width:760px){
+  .hp-garden-grid{align-items:center}
+  .hp-garden-text{justify-content:center}
+  .hp-garden-title{font-size:34px;line-height:1.02}
+  .hp-credit-line{margin-top:10px}
+}
+
+.hp-exhibition-line{display:grid;grid-template-columns:110px 1fr;gap:20px;align-items:center}
+.hp-exhibition-line img{display:block;width:110px;height:auto}
+@media(max-width:760px){.hp-exhibition-line{grid-template-columns:92px 1fr;gap:16px}.hp-exhibition-line img{width:92px}}
+
+.hp-exhibition-line{margin-top:44px;font-size:12.5px;line-height:1.75;align-items:start}
+@media(max-width:760px){.hp-exhibition-line{margin-top:36px;font-size:12px}}
+
+/* Old Soldier final type spec (Dot consult Dec 30) */
+.hp-garden-title{font-family:var(--font-editorial);font-weight:500;font-size:52px;line-height:1.1}
+.hp-garden .hp-credit-line{font-family:var(--font-editorial);font-style:italic;font-weight:400;font-size:19px;line-height:1.3;color:#1A2945;margin-top:8px}
+.hp-garden-dates{font-family:var(--font-serif);font-size:15px;line-height:1.4;margin-top:12px}
+.hp-garden .hp-action{margin-top:16px}
+.hp-garden .hp-action a{font-family:var(--font-serif);font-weight:500;font-size:15px;color:#1A2945}
+.hp-exhibition-line{margin-top:32px;border-top-color:#C9C4BB;align-items:center;font-family:var(--font-serif);font-size:15px;line-height:1.4}
+.hp-exhibition-dates{font-weight:500;font-size:17px}
+@media(max-width:760px){
+  .hp-garden-title{font-size:30px}
+  .hp-garden .hp-credit-line{font-size:16px}
+  .hp-garden-dates{font-size:14px}
+  .hp-garden .hp-action a{font-size:13.5px}
+  .hp-exhibition-line{font-size:14px}
+  .hp-exhibition-dates{font-size:15px}
+}
+.hp-garden .hp-credit-line{font-style:normal}
+/* Dec 30 cleaner pass */
+.hp-garden-title{font-size:44px;color:#191919}
+.hp-garden-title em,.hp-garden-title i{font-style:normal;color:#191919}
+.hp-garden .hp-credit-line{font-family:var(--font-serif);font-size:17px;line-height:1.35;color:#1A2945;margin-top:10px}
+@media(max-width:760px){
+  .hp-garden-title{font-size:27px;white-space:nowrap}
+  .hp-garden .hp-credit-line{font-size:15px}
+  .hp-garden-dates{font-size:13.5px}
+  .hp-garden .hp-action a{font-size:13px}
+}
+/* Dot cleaner spec Dec 30 */
+.hp-garden-title{font-family:var(--font-editorial);font-weight:500;font-size:28px;line-height:1.08;margin-bottom:8px}
+.hp-garden .hp-credit-line{font-size:15px;margin:0 0 8px}
+.hp-garden .hp-byline{font-size:13px}
+.hp-garden .hp-action{margin-top:16px}
+.hp-garden .hp-action a{font-size:13.5px;font-weight:500}
+@media(min-width:761px){.hp-garden-title{font-size:48px}.hp-garden .hp-credit-line{font-size:17px}}
+.hp-garden .hp-action a{font-size:14px}
+.hp-exhibition-dates{font-size:15px;font-weight:500}
+.hp-exhibition-line p{font-size:14px;line-height:1.4}
+.hp-garden .hp-garden-dates{font-size:13px}
+@media(min-width:761px){.hp-garden .hp-action a{font-size:15px}.hp-exhibition-dates{font-size:17px}.hp-exhibition-line p{font-size:16px}.hp-garden .hp-garden-dates{font-size:15px}}
+/* tighten text block */
+.hp-garden-text>*{margin-top:0;margin-bottom:0}
+.hp-garden-title{margin-bottom:6px}
+.hp-garden .hp-credit-line{line-height:1.28;margin-bottom:0}
+.hp-garden .hp-garden-dates{margin-top:8px;line-height:1.3}
+.hp-garden .hp-action{margin-top:12px}
+/* Branson: closer to original stacked, perfect spacing */
+.hp-garden-title{font-size:34px;line-height:1.02;margin-bottom:10px}
+.hp-garden-title em{font-style:italic;color:#1A2945}
+.hp-garden .hp-credit-line{font-size:15.5px;line-height:1.3}
+.hp-garden .hp-garden-dates{margin-top:10px;font-size:13.5px}
+.hp-garden .hp-action{margin-top:14px}
+@media(min-width:761px){.hp-garden-title{font-size:52px}.hp-garden .hp-credit-line{font-size:17px}}
